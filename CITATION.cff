@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Please cite the article below when using the manuscript or its verifier."
 type: software
-title: "A Prime-Power Counterexample of Order 9 to the First Zassenhaus Conjecture"
-version: "1.0.0"
+title: "Rational Conjugacy at Prime-Power Orders in Integral Group Rings"
+version: "1.1.0"
 date-released: "2026-12-29"
 authors:
   - family-names: Peng
@@ -15,7 +15,7 @@ authors:
 repository-code: "https://github.com/zxcipo753/counterexample-prime-power-order-9-first-zassenhaus-conjecture"
 preferred-citation:
   type: article
-  title: "A Prime-Power Counterexample of Order 9 to the First Zassenhaus Conjecture"
+  title: "Rational Conjugacy at Prime-Power Orders in Integral Group Rings"
   authors:
     - family-names: Peng
       given-names: Qian

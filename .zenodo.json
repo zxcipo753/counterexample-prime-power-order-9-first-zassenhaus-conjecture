@@ -1,19 +1,26 @@
 {
-  "title": "A Prime-Power Counterexample of Order 9 to the First Zassenhaus Conjecture",
+  "title": "Rational Conjugacy at Prime-Power Orders in Integral Group Rings",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "creators": [
-    {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485"},
-    {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669"}
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
   ],
-  "description": "For G = SL₁₀(𝔽₁₀₀₉) we construct a unit of augmentation one and order 9 in ℤG that is not conjugate in ℚG to any element of G. Its nonzero partial augmentations are 1, −1, 1 on three diagonal classes with a common cube. The cube of the unit is rationally conjugate to that group element. The construction uses two integral actions of a cyclic group of order 9 with identical reductions modulo 3 and different rational traces. They give a lattice for S₃ × C₉ from which we realize the signed difference of two classes over the 3-adic integers. A finite calculation with diagonal weights treats the other primes and supplies the fixed spaces needed for integral descent. Direct products give counterexamples of every order 3ᵈ with d ≥ 2.\n\nThe companion script verify.py checks the field and group calculations, the integral matrices and traces, the numerical bound and the diagonal weight inequalities.",
+  "description": "For a prime p and an integer d ≥ 1, every normalized unit of exact order pᵈ in the integral group ring of every finite group is rationally conjugate to a group element if and only if d = 1. For every prime p we construct a unit of order p² with partial augmentations 2 and −1 on two distinct classes with a common pth power. The pth power of the unit is rationally conjugate to that common power. The order-four example lies in the integral group ring of SL₇(𝔽₃₇₃). For every odd prime p we give special linear and solvable examples of each order pᵈ with d ≥ 2. The solvable groups have Fitting height three, the least possible height. A variant with prime divisors exactly 2 and p admits arbitrarily negative partial augmentations at fixed unit order. A separate construction in SL₁₀(𝔽₁₀₀₉) realizes the three-class row 1, −1, 1 at order nine. The proof combines integral cyclic actions with matching reductions, estimates for free cyclic summands and a simultaneous change of regular basis.",
   "related_identifiers": [
     {
       "identifier": "https://github.com/zxcipo753/counterexample-prime-power-order-9-first-zassenhaus-conjecture",
       "scheme": "url",
       "relation": "isSupplementTo"
     }
-  ]
+  ],
+  "notes": "The title of v1.0.0 was “A Prime-Power Counterexample of Order 9 to the First Zassenhaus Conjecture”."
 }
