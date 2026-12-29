@@ -1,9 +1,10 @@
 # Rational Conjugacy at Prime-Power Orders in Integral Group Rings
 
-Qian Peng and Peiwei Wu · December 29, 2026 · v1.1.0  
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Repository](https://github.com/zxcipo753/counterexample-prime-power-order-9-first-zassenhaus-conjecture)
+Qian Peng and Peiwei Wu · December 29, 2026 · v1.1.1
 
-The title of v1.0.0 was *A Prime-Power Counterexample of Order 9 to the First Zassenhaus Conjecture*. The worked example and both of its weight calculations remain in Section 7. This revision treats every prime-power order and gives a separate construction for solvable groups.
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Zenodo (all versions)](https://doi.org/10.5281/zenodo.25752312) · [Repository](https://github.com/zxcipo753/counterexample-prime-power-order-9-first-zassenhaus-conjecture)
+
+The title of v1.0.0 was *A Prime-Power Counterexample of Order 9 to the First Zassenhaus Conjecture*. The worked example and both of its weight calculations remain in Section 7. The paper treats every prime-power order and gives a separate construction for solvable groups.
 
 ## Results
 
@@ -21,14 +22,27 @@ In the two-class constructions, the row at power $j$ is $2[a^j]-[c^j]$. The $p$t
 
 Height three is sharp for solvable prime-power counterexamples by [Dokuchaev and Juriaans, Theorem 2.9](https://doi.org/10.4153/CJM-1996-061-7). **Order four in solvable groups remains open.** No classification of arbitrary composite orders is asserted.
 
+## Lean 4 formalization
+
+Stage 1 proves **2/12 numbered results** in full, Lemmas 5.1 and 6.1, and the prime-order implication of Theorem 1. The remaining **10/12** have partial or conditional results, including Theorem 1 as a whole. The proof of the prime-order case uses 71 modules from the [companion project](https://doi.org/10.5281/zenodo.25758669) with relocated imports. For composite orders the formal recovery results take rational trace data and integrality as inputs. The special linear and solvable constructions, including the height-three examples, still require formal proofs of existence.
+
+Place `PrimePower-lean4-stage1-v111.tar.gz` beside the manuscript files. From that directory run
+
+~~~sh
+mkdir PrimePower-stage1 && tar -xzf PrimePower-lean4-stage1-v111.tar.gz -C PrimePower-stage1
+(cd PrimePower-stage1 && python3 -I -B check_scope.py .. && python3 -I -B proof_index.py)
+~~~
+
+The archive contains the project files at its root. See `PrimePower-stage1/SCOPE.md` for the statement-by-statement coverage and `PrimePower-stage1/README.md` for the archived evidence and replay instructions. The Python checks below are separate from the formal proofs.
+
 ## Reproduction
 
-Check the supplied files before rebuilding. A new PDF can have a different timestamp.
+Verify the distribution before rebuilding. For a reproducible PDF, fix the build timestamp at the Unix epoch. The date printed on the title page is December 29, 2026.
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS.txt
 python3 -I -B verify.py
-tectonic main.tex
+SOURCE_DATE_EPOCH=0 tectonic -X compile main.tex
 ~~~
 
 The script uses Python 3.8 or later with the standard library and assertions enabled. All four suites run by default. Keep the source beside the script to include the direct transcription check of the order-four table.

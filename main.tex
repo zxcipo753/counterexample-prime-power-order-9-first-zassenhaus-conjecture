@@ -1060,8 +1060,11 @@ In each rational rank test take the first successful choice on the following fin
 
 For Proposition~\ref{prop:nine} one may alternatively order all rational coefficient tuples by the maximum of absolute numerators and positive denominators in lowest terms, breaking ties lexicographically. Choose the first full-rank intertwiner from $M_\Q(c)$ to $M_\Q(a)\oplus M_\Q(b)$ in free coordinates, then the first $G$-isomorphism from $\Q G$ to the quotient. For the resulting $v$ take the first invertible $x\in\Q G$ with $xvx^{-1}\in\Z G$ and return $(xvx^{-1})^8$. Proposition~\ref{prop:integral} ensures termination. For the solvable examples one can enumerate integral tuples by increasing maximum absolute coefficient on any fixed ordered group basis, breaking ties lexicographically, until $u^n=1$ and the rows in \eqref{eq:recovery} hold for $0\le j<n$. Existence proves termination there as well.
 
+\section*{Formalization}
+The first stage of the Lean~4 formalization proves two of the twelve numbered results, Lemmas~5.1 and~\ref{lem:root}. It also proves the prime-order implication of Theorem~\ref{th:main} using the \texttt{PrimeOrder} modules from the companion proof, with their imports relocated. The other ten results, including Theorem~\ref{th:main} as a whole, have only partial or conditional formalizations. In particular, the recovery arguments assume a rational action with the prescribed traces and an integral conjugate. The existence of the composite-order units and the constructions of solvable groups of Fitting height three remain to be formalized. The finite calculations in \texttt{verify.py} described in Section~\ref{sec:checks} are separate from the Lean proofs.
+
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 
@@ -1114,11 +1117,11 @@ L. Margolis and \'A. del R\'io,
 Q. Peng and P. Wu,
 \emph{Rational Conjugacy of Prime-Order Torsion Units in Integral Group Rings},
 preprint (2026).
-\href{https://doi.org/10.5281/zenodo.25752818}{doi:10.5281/zenodo.25752818}.
+\href{https://doi.org/10.5281/zenodo.25758669}{doi:10.5281/zenodo.25758669}.
 
 \bibitem{Spectrum}
 Q. Peng and P. Wu, \emph{Counterexamples to the Spectrum Problem for Integral Group Rings (Order 231, Two-Prime Order 225, Rank-8 Order 165, and Fixed-Field Families)}, preprint (2026).
-\href{https://doi.org/10.5281/zenodo.25753974}{doi:10.5281/zenodo.25753974}.
+\href{https://doi.org/10.5281/zenodo.25757815}{doi:10.5281/zenodo.25757815}.
 
 \end{thebibliography}
 \end{document}

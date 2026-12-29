@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the article below when using the manuscript or its verifier."
 type: software
 title: "Rational Conjugacy at Prime-Power Orders in Integral Group Rings"
-version: "1.1.0"
+version: "1.1.1"
 date-released: "2026-12-29"
 authors:
   - family-names: Peng
