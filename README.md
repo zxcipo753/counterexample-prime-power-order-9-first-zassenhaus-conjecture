@@ -2,9 +2,9 @@
 
 Qian Peng and Peiwei Wu · December 29, 2026
 
-[Manuscript source](main.tex) · [Finite checks](verify.py) · [Published paper and archive](https://doi.org/10.5281/zenodo.25779043) · [All published versions](https://doi.org/10.5281/zenodo.25752312)
+[Manuscript](main.pdf) · [Source](main.tex) · [Finite checks](verify.py) · [Lean 4 archive](PrimePower-lean4-e2e-v202.tar.gz) · [Zenodo series](https://doi.org/10.5281/zenodo.25752312)
 
-The current source is a candidate for v3.0.0. It adds the criterion at each power, the linear dimension bound and the extensions to the other classical groups. The version DOI above and the PDF supplied with the previous release refer to v2.0.0. The concept DOI in the citation metadata identifies the series.
+The v2.0.2 manuscript and companion give the proof of the Main Theorem and all seventeen numbered results in Lean 4. The mathematical text and statements agree with [v2.0.1](https://github.com/zxcipo753/counterexample-prime-power-order-9-first-zassenhaus-conjecture/tree/v2.0.1). The [previous Zenodo deposit](https://doi.org/10.5281/zenodo.25779043) contains v2.0.0.
 
 The earlier titles were *A Prime-Power Counterexample of Order 9 to the First Zassenhaus Conjecture* and *Rational Conjugacy at Prime-Power Orders in Integral Group Rings*.
 
@@ -30,21 +30,27 @@ The finite groups and the classes can depend on the coefficients. For Theorem 6 
 
 ## Formal proof coverage
 
-The accompanying archive [PrimePower-lean4-e2e-v112.tar.gz](PrimePower-lean4-e2e-v112.tar.gz) is the unmodified Lean 4 package from the published v1.1.2 baseline ([Zenodo 25776114](https://doi.org/10.5281/zenodo.25776114)). It proves the twelve statements retained here as Theorems 1–3, Lemmas 2.1, 5.1, 6.1, 10.1 and Propositions 2.2, 3.1, 7.1, 7.2, 10.2. These statements retain the same mathematical content. Theorem 3 explicitly repeats the odd-prime hypothesis for its second assertion. The archive records 220 Lean 4 modules, 1,401 roots and 66,178 declarations in the kernel replay. It includes 71 modules from the prime-order proof with relocated imports.
+[PrimePower-lean4-e2e-v202.tar.gz](PrimePower-lean4-e2e-v202.tar.gz) contains the Lean 4 sources and the records of two clean checks. The Main Theorem includes the prime-order proof, the counterexamples and the lower bounds on Fitting height. The numbered results comprise eight theorems, four lemmas and five propositions. In Theorem 8 the statements use concrete models of the classical groups, with a single witness in each target group for all the excluded powers.
 
-In both solvable families for Theorem 3 the formal construction uses an index field of characteristic two and a matching pair of rank $p^3$. It proves the same existence results, including height three and, in the second family, exactly the prime divisors $2,p$ and an entry $-b$. Its auxiliary sizes need not agree with the constructions in Sections 8 and 9.
+- In both families of Theorem 3 the formal proof uses an index field of characteristic two and a matching pair of rank $p^3$. This changes the auxiliary sizes and preserves the stated height, orders and prime divisors.
+- In Theorem 7 an integral cyclic permutation module replaces the cyclotomic matrices and increases the number of columns. The group and unit are chosen once for the entire signed array. The labels remain separated at every intermediate level, including levels with zero coefficients.
 
-The full Main Theorem and Theorems 4–8 have proofs on paper. The existing formalization covers twelve of the seventeen numbered statements. The solvable order-four construction, the smaller parameters, the classical group extensions, the matrix application, the power criterion and the current Python tests are outside the formal proof package. For the statement map and the two recorded kernel replays consult _SCOPE.md_ and _verification.json_ in the archive. The source, script and manuscript hashes inside it identify historical inputs. Use the outer manifest for the files alongside this README.
+The archive contains 359 project modules and 2,099 named theorem roots. The recorded checks cover 69,778 kernel declarations. See `SCOPE.md` for the statement comparisons and `verification.json` for the indices and digests. The additional dimension bounds, the application to Hertweck's question and the search procedures in Appendix B fall outside these formal claims. The five finite suites in `verify.py` are independent of the formal proofs.
 
 ## Reproduction
 
-The source uses a standard LaTeX installation with the packages listed in the preamble. The title-page date is December 29, 2026. The manifest covers the six files distributed with it. To check the sources, run the finite tests and build the manuscript on a machine with Tectonic installed, use
+The five entries in `SHA256SUMS.txt` cover the citation file, this README, the PDF, the TeX source and the finite verifier. The archive has its own manifest. From the manuscript directory, with the archive alongside it, run
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS.txt
-OMP_NUM_THREADS=1 python3 -B -W error verify.py
-SOURCE_DATE_EPOCH=0 tectonic -Z deterministic-mode main.tex
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -IB -W error verify.py
+SOURCE_DATE_EPOCH=0 tectonic --only-cached -Z deterministic-mode main.tex
+mkdir proof
+tar -xzf PrimePower-lean4-e2e-v202.tar.gz -C proof
+(cd proof && shasum -a 256 -c SHA256SUMS && python3 -IB -W error check_scope.py --source .. && python3 -IB -W error proof_index.py)
 ~~~
+
+The build command assumes a populated Tectonic cache. The Python checks inspect the archived evidence. Instructions for repeating the kernel checks are in the archive.
 
 The verifier uses the Python standard library. Keep the source beside it for the transcription check of the order-four table.
 

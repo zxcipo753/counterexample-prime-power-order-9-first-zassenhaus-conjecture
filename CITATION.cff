@@ -1,8 +1,8 @@
-cff-version: 1.2.0
+cff-version: "1.2.0"
 message: "Please cite this work when using the manuscript, the verification script or the Lean 4 companion."
 type: software
 title: "Rational Conjugacy in Integral Group Rings at Each Finite Order"
-version: "2.0.1"
+version: "2.0.2"
 date-released: "2026-12-29"
 authors:
   - family-names: Peng
@@ -17,7 +17,7 @@ url: "https://github.com/zxcipo753/counterexample-prime-power-order-9-first-zass
 repository-code: "https://github.com/zxcipo753/counterexample-prime-power-order-9-first-zassenhaus-conjecture"
 preferred-citation:
   type: unpublished
-  version: "3.0.0"
+  version: "2.0.2"
   doi: "10.5281/zenodo.25752312"
   title: "Rational Conjugacy in Integral Group Rings at Each Finite Order"
   authors:

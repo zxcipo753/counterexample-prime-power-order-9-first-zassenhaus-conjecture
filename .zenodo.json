@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -16,12 +16,18 @@
       "affiliations": []
     }
   ],
-  "description": "For each integer m greater than one, every normalized unit of order m in the integral group ring of every finite group is rationally conjugate to a group element exactly when m is prime. Among finite solvable counterexamples the minimum Fitting height is three for composite prime powers and two at other composite orders. At order four a group of order 2²⁰·3⁵ suffices. For odd primes p there are two-class examples of order p² in every dimension at least 2p+2 over suitable prime fields. At every composite order a prescribed negative partial augmentation occurs in all sufficiently large alternating groups and all finite simple classical groups of sufficiently large rank, uniformly in the field. The power map on classes always gives the row at exponent j exactly when gcd(m,j) is one or the remaining order m/gcd(m,j) is one or a prime. A single unit supported on one class in its row of partial augmentations can violate the identity at every other power. At order eight its square can have entries 5 and −4.",
+  "description": "For each integer m greater than one, every normalized unit of exact order m in the integral group ring of every finite group is rationally conjugate to a group element if and only if m is prime. For composite m the least Fitting height of a solvable counterexample is three for prime powers and two otherwise. At order four a group of order 2²⁰·3⁵ suffices. At every composite order any prescribed negative partial augmentation occurs in all sufficiently large alternating groups and in all finite simple classical groups of sufficiently large rank, uniformly in the field. The power map on classes always gives the row at exponent j exactly when gcd(m,j) is one or the remaining order m/gcd(m,j) is one or a prime. A single unit with just one supported class can violate the identity at every other power. At odd prime-power order pᵈ we realize arbitrary multiples of pˢ as discrepancies between successive rows, independently for 1 ≤ s ≤ d−2. The accompanying Lean 4 proofs cover the Main Theorem and every numbered result.",
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.25752312",
       "scheme": "doi",
       "relation": "isVersionOf",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25779043",
+      "scheme": "doi",
+      "relation": "isNewVersionOf",
       "resource_type": "publication-preprint"
     },
     {
@@ -31,7 +37,6 @@
       "resource_type": "software"
     }
   ],
-  "notes": "The earlier titles were “A Prime-Power Counterexample of Order 9 to the First Zassenhaus Conjecture” and “Rational Conjugacy at Prime-Power Orders in Integral Group Rings”.",
   "license": "cc-by-4.0",
   "contributors": [
     {
@@ -40,5 +45,6 @@
       "type": "ContactPerson",
       "affiliations": []
     }
-  ]
+  ],
+  "access_right": "open"
 }
