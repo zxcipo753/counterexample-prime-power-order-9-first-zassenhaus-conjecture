@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact finite checks for Rational Conjugacy at Prime-Power Orders.
+"""Exact checks for Rational Conjugacy in Integral Group Rings at Each Finite Order.
 
 Run with Python 3.8+ (also supports -O). The tests are self-contained.
 If main.tex is alongside this script its printed order-four rows are checked
@@ -1360,26 +1360,239 @@ def solvable():
             split_example(P)
 
 
+def solvable_four():
+    """The two counts used at order four in the solvable group."""
+    # Pair F_4^9 with its additive dual by the absolute trace of the dot
+    # product. Encode a nonzero coordinate xi^j by j+1, and zero by 0.
+    idx = list(product(range(3), repeat=2))
+    pos = {v: i for i, v in enumerate(idx)}
+    a = tuple(pos[-y % 3, x] for x, y in idx)
+    a2 = tuple(a[i] for i in a)
+    require(a2 == tuple(pos[-x % 3, -y % 3] for x, y in idx))
+    require([i for i in range(9) if a2[i] == i] == [0])
+
+    # All contragredient monomial operators in K. Each pair encodes
+    # the destination and inverse scalar for one input coordinate.
+    ops = []
+    for (x, y), (f, g), z in product(idx, idx, range(3)):
+        ops.append(tuple((pos[(i+x) % 3, (j+y) % 3], (-z-f*i-g*j) % 3)
+                         for i, j in idx))
+    require(len(set(ops)) == 3**5)
+    require(4**9 * len(ops) * 4 == 2**20 * 3**5)
+    # Precompute each two-bit digit's contribution to the packed image.
+    digit = [[(0,) + tuple(((v+shift) % 3 + 1) << (2*i) for v in range(3))
+              for i, shift in op] for op in ops]
+    seen = bytearray(4**9)
+    n_orbits = n_fixed = 0
+    peak = Fraction(0)
+    for code in range(1, 4**9):
+        if seen[code]:
+            continue
+        v = tuple((code >> (2*i)) & 3 for i in range(9))
+        orbit = {sum(row[b] for row, b in zip(op, v)) for op in digit}
+        require(code in orbit and len(orbit) in (27, 81, 243))
+        fixed = 0
+        for w in orbit:
+            require(not seen[w])
+            seen[w] = 1
+            fixed += all((((w >> (2*i)) ^ (w >> (2*a2[i]))) & 3) == 0
+                         for i in range(9) if i < a2[i])
+        n_fixed += fixed
+        n_orbits += 1
+        peak = max(peak, Fraction(fixed, len(orbit)))
+    require(sum(seen) == 4**9 - 1 and n_fixed == 4**5 - 1)
+    require(n_orbits == 1141 and peak == Fraction(1, 9))
+    print(f"Solvable order 4: {sum(seen)} nonzero weights, {n_orbits} K-orbits,"
+          f" {n_fixed} fixed by the square, maximum fraction {peak}")
+
+    # The two faithful central characters have identical multiplicity
+    # matrices. On the nine-dimensional monomial module, t acts on Hom
+    # by the index permutation tensored with the inverse transpose of U1.
+    u, _, _ = multiplicity_matrices()
+    u1 = [row[1:10] for row in u[1:10]]
+    dual = rem(columns(power(u1, 3)), 2)
+    action = [[int(a[j] == i) * dual[r][s] for j, s in product(range(9), repeat=2)]
+              for i, r in product(range(9), repeat=2)]
+    require(rem(power(action, 4), 2) == eye(81))
+
+    def binary_rank(matrix):
+        pivots = {}
+        for row in matrix:
+            v = sum((b & 1) << i for i, b in enumerate(row))
+            while v:
+                j = v.bit_length() - 1
+                if j not in pivots:
+                    pivots[j] = v
+                    break
+                v ^= pivots[j]
+        return len(pivots)
+
+    nil = rem(sub(action, eye(81)), 2)
+    ranks = [binary_rank(power(nil, j)) for j in range(5)]
+    require(ranks == [81, 57, 37, 18, 0])
+    require(81 - 4*ranks[3] == 9 and ranks[3] == 8*9//4)
+    print("Solvable order 4: ranks", ranks, "18 full blocks required and obtained")
+
+
+def linear_dimension():
+    """Exact histograms for the shorter lists, independent of the matching bound."""
+    def test(modulus, a, c, exceptions):
+        @lru_cache(None)
+        def counts(weights, labels):
+            if not labels:
+                return (1,) + (0,)*(modulus-1)
+            row = [0]*modulus
+            # One distinct value at a time in the last position, as in Section 7.
+            for i, x in enumerate(weights):
+                if i and weights[i-1] == x:
+                    continue
+                child = counts(weights[:i]+weights[i+1:], labels[:-1])
+                for j, y in enumerate(child):
+                    row[(j+x*labels[-1]) % modulus] += y
+            return tuple(row)
+
+        require(len(a) == len(c) and sum(a) % modulus == sum(c) % modulus == 0)
+        worst = Fraction(1)
+        vanishing = set()
+        checked = 0
+        # Translation preserves both dot products, so one zero suffices.
+        for tail in combinations_with_replacement(range(modulus), len(a)-1):
+            weights = (0,) + tail
+            row = [2*x-y for x, y in zip(counts(weights, a), counts(weights, c))]
+            require(min(row) >= 0, ("negative", weights, row))
+            if row[0] == 0:
+                vanishing.add(weights)
+            if modulus in (3, 5, 7):
+                require(len(set(row[1:])) == 1)
+                if max(Counter(weights).values()) <= len(weights)-2:
+                    require(row[1] > 0)
+            mass = factorial(len(a))//prod(factorial(v) for v in Counter(weights).values())
+            require(sum(row) == mass)
+            worst = min(worst, Fraction(row[0], mass))
+            checked += 1
+        require(checked == comb(len(a)+modulus-2, modulus-1))
+        require(vanishing == exceptions)
+        counts.cache_clear()
+        print(f"Modulus {modulus}, length {len(a)}: {checked} multisets containing zero,"
+              f" minimum signed mass at zero {worst}")
+        return worst
+
+    for p, low in [(3, Fraction(0)), (5, Fraction(2, 21)), (7, Fraction(76, 715))]:
+        d = tuple(range(p))
+        bad = {(0, 0, 1, 1, 2, 2)} if p == 3 else set()
+        require(test(p, d+(0,)*p, d+d, bad) == low)
+    a = (1, 8, 0, 3, 6, 0, 0, 0)
+    c = (1, 8, 0, 3, 6, 0, 3, 6)
+    require(test(9, a, c, set()) == Fraction(1, 70))
+
+    # Check crossing probabilities from the matching formula at small primes.
+    def matchings(n):
+        return prod(range(n-1, 0, -2))
+
+    for p in (5, 7, 11, 13, 17, 19, 23):
+        for m in range(4, p+1):
+            counts = [comb(m, i)*comb(2*p-m, i)*factorial(i) *
+                      matchings(m-i)*matchings(2*p-m-i) if (m-i) % 2 == 0 else 0
+                      for i in range(m+1)]
+            den = matchings(2*p)
+            require(sum(counts) == den)
+            if (p, m) == (5, 4):
+                require([Fraction(counts[i], den) for i in (0, 2)] ==
+                        [Fraction(3, 63), Fraction(36, 63)])
+            else:
+                require(Fraction(5*counts[0]+counts[1]+counts[2], den)
+                        < Fraction(2*p-5, 2*p-1))
+    print("Matching probabilities checked for primes 5 through 23")
+
+
+def mixed_cosets():
+    """Test the order-eight permutation argument on labels in C4 x C2.
+
+    Only the powers and conjugacy of the labels are used. The signed row
+    is formal here, with no torsion unit asserted in the abelian group.
+    """
+    def add(x, y):
+        return ((x[0]+y[0]) % 4, (x[1]+y[1]) % 2)
+
+    def mul(u, v):
+        x, y, i, j = u
+        r, s, k, l = v
+        if i:
+            r, s = s, r
+        return add(x, r), add(y, s), i ^ k, (j+l) % 8
+
+    zero, a, c = (0, 0), (1, 0), (1, 1)
+    one = zero, zero, 0, 0
+    x = a, zero, 1, 1
+    xp = c, zero, 1, 1
+    y = a, c, 0, 2
+    h = [one]
+    for _ in range(3):
+        h.append(mul(h[-1], y))
+    require(len(set(h)) == 4 and mul(h[-1], y) == one)
+    labels = list(product(range(4), range(2)))
+    coset, reps = {}, []
+    for g in product(labels, labels, range(2), range(8)):
+        if g not in coset:
+            for v in h:
+                gv = mul(g, v)
+                require(gv not in coset)
+                coset[gv] = len(reps)
+            reps.append(g)
+    require(len(reps) == 256 and len(coset) == 1024)
+
+    def cycles(g):
+        perm = [coset[mul(g, w)] for w in reps]
+        require(sorted(perm) == list(range(len(reps))))
+        visited = set()
+        sizes = []
+        for i in range(len(perm)):
+            if i in visited:
+                continue
+            j, length = i, 0
+            while j not in visited:
+                visited.add(j)
+                j, length = perm[j], length+1
+            require(i == j)
+            sizes.append(length)
+        return tuple(sorted(sizes))
+
+    require(cycles(x) == cycles(xp))
+    baseline = cycles(mul(x, x))
+    mixed = cycles(y)
+    require(len(mixed) > len(baseline) and cycles(mul(xp, xp)) == baseline)
+    row = Counter()
+    for (g, i), (v, j) in product([(a, 2), (c, -1)], repeat=2):
+        row[cycles((g, v, 0, 2))] += i*j
+    require(dict(row) == {baseline: 5, mixed: -4})
+    print("Order 8 coset test: 256 points, cycle counts",
+          len(baseline), len(mixed), "and signed masses 5, -4")
+
+
 def main():
-    print("[1/4] Order 9 in SL_10(F_1009)")
+    print("[1/5] Order 9 in SL_10(F_1009)")
     order_nine()
-    print("[2/4] Order 4 in SL_7(F_373)")
+    print("[2/5] Order 4 in SL_7(F_373)")
     field_and_roots()
     printed_rows(weights())
     action_on_lattice()
     u, _, _ = multiplicity_matrices()
     check_orbit_blocks(2, [row[1:10] for row in u[1:10]])
-    print("[3/4] Odd prime squares in special linear groups")
+    print("[3/5] Odd prime squares in special linear groups")
     for p in (3, 5, 7, 11):
         odd(p, extended=True)
         if p <= 5:
             _, u, _ = chains(p, True)
             check_orbit_blocks(p, diag([[1]], u))
     swap_check()
+    linear_dimension()
     patching()
-    print("[4/4] Solvable groups and the binary variant")
+    print("[4/5] Solvable groups and the binary variant")
     solvable()
-    print("PASS: all four finite suites")
+    solvable_four()
+    print("[5/5] Mixed words in a cyclic wreath product")
+    mixed_cosets()
+    print("PASS: all five finite suites")
 
 
 if __name__ == "__main__":

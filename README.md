@@ -2,9 +2,11 @@
 
 Qian Peng and Peiwei Wu · December 29, 2026
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Prior v1.1.2 baseline](https://doi.org/10.5281/zenodo.25776114) · [All published versions](https://doi.org/10.5281/zenodo.25752312)
+[Manuscript source](main.tex) · [Finite checks](verify.py) · [Published paper and archive](https://doi.org/10.5281/zenodo.25779043) · [All published versions](https://doi.org/10.5281/zenodo.25752312)
 
-This `v2.0.0` release expands *Rational Conjugacy at Prime-Power Orders in Integral Group Rings* (v1.1.2) to all finite orders. The initial title was *A Prime-Power Counterexample of Order 9 to the First Zassenhaus Conjecture*. The concept DOI in the citation metadata identifies the series.
+The current source is a candidate for v3.0.0. It adds the criterion at each power, the linear dimension bound and the extensions to the other classical groups. The version DOI above and the PDF supplied with the previous release refer to v2.0.0. The concept DOI in the citation metadata identifies the series.
+
+The earlier titles were *A Prime-Power Counterexample of Order 9 to the First Zassenhaus Conjecture* and *Rational Conjugacy at Prime-Power Orders in Integral Group Rings*.
 
 ## Results
 
@@ -18,16 +20,21 @@ For each integer $m>1$, every normalized unit of exact order $m$ in the integral
 | Theorem 5 | Any integral list of sum one at each order with two distinct prime divisors | Section 12 |
 | Theorem 6 | Prescribed negative entries in large alternating and linear groups, and an application to the natural matrix of a unit | Section 13 |
 | Theorem 7 | Independently prescribed multiples of $p^s$ in the discrepancies at intermediate powers, for odd $p$ | Section 14 |
+| Theorem 8 | The exact criterion for the partial augmentation power property, with simultaneous failures in alternating and simple classical groups | Section 14 and Appendix A |
 
-The finite groups and the classes can depend on the coefficients. For Theorem 6 the general list at a power of two is required to have exactly one odd entry. No necessity is asserted. The case of two coefficients $1+b,-b$ works at every composite order. In Theorem 7 a unit of order $p^3$ can have a single nonzero partial augmentation even though its $p$th power has a negative one. The formula for the power leaving order $p$ in the [prime-order paper](https://doi.org/10.5281/zenodo.25758669) still holds.
+For a unit of order $m$, the power map on conjugacy classes always gives the row at exponent $j$ exactly when $\gcd(m,j)=1$ or $m/\gcd(m,j)$ is one or a prime. Thus the property holds universally at every power precisely for orders with at most two prime factors counted with multiplicity. At order eight the initial row can be supported on one class and the row of the square can have entries $5,-4$.
+
+Section 6 gives two-class examples of order $p^2$ in every dimension $N\ge 2p+2$ for odd primes $p$ over prime fields of size $q\equiv1\pmod{p^2}$ with $q>4(1+(p-2)p^2)$. At higher powers, over suitable prime fields, Section 11 gives dimensions starting at $2p+3$ for odd $p$ and at eight for $p=2$.
+
+The finite groups and the classes can depend on the coefficients. For Theorem 6 the general list at a power of two is required to have exactly one odd entry. No necessity is asserted. The case of two coefficients $1+b,-b$ works at every composite order. In Theorem 7 a unit of order $p^3$ can have a single nonzero partial augmentation even though its $p$th power has a negative one. The formula for the power leaving order $p$ in the [prime-order paper](https://doi.org/10.5281/zenodo.25778898) still holds.
 
 ## Formal proof coverage
 
-The accompanying archive [PrimePower-lean4-e2e-v112.tar.gz](PrimePower-lean4-e2e-v112.tar.gz) is the unmodified Lean 4 package from the published v1.1.2 baseline ([Zenodo 25776114](https://doi.org/10.5281/zenodo.25776114)). It proves the twelve statements retained here as Theorems 1–3, Lemmas 2.1, 5.1, 6.1, 10.1 and Propositions 2.2, 3.1, 7.1, 7.2, 10.2. These statements are unchanged. The archive records 220 Lean 4 modules, 1,401 roots and 66,178 declarations in the kernel replay. It includes 71 modules from the prime-order proof with relocated imports.
+The accompanying archive [PrimePower-lean4-e2e-v112.tar.gz](PrimePower-lean4-e2e-v112.tar.gz) is the unmodified Lean 4 package from the published v1.1.2 baseline ([Zenodo 25776114](https://doi.org/10.5281/zenodo.25776114)). It proves the twelve statements retained here as Theorems 1–3, Lemmas 2.1, 5.1, 6.1, 10.1 and Propositions 2.2, 3.1, 7.1, 7.2, 10.2. These statements retain the same mathematical content. Theorem 3 explicitly repeats the odd-prime hypothesis for its second assertion. The archive records 220 Lean 4 modules, 1,401 roots and 66,178 declarations in the kernel replay. It includes 71 modules from the prime-order proof with relocated imports.
 
 In both solvable families for Theorem 3 the formal construction uses an index field of characteristic two and a matching pair of rank $p^3$. It proves the same existence results, including height three and, in the second family, exactly the prime divisors $2,p$ and an entry $-b$. Its auxiliary sizes need not agree with the constructions in Sections 8 and 9.
 
-The full Main Theorem and Theorems 4–7 have proofs on paper. The existing formalization covers twelve of the sixteen numbered statements. It does not certify the expanded manuscript as a whole, the new parameter choices, the matrix application or the Python runs. For the statement map and the two recorded kernel replays consult _SCOPE.md_ and _verification.json_ in the archive. Its file hashes and distribution checks apply only to the published files at the version DOI above.
+The full Main Theorem and Theorems 4–8 have proofs on paper. The existing formalization covers twelve of the seventeen numbered statements. The solvable order-four construction, the smaller parameters, the classical group extensions, the matrix application, the power criterion and the current Python tests are outside the formal proof package. For the statement map and the two recorded kernel replays consult _SCOPE.md_ and _verification.json_ in the archive. The source, script and manuscript hashes inside it identify historical inputs. Use the outer manifest for the files alongside this README.
 
 ## Reproduction
 
@@ -35,7 +42,7 @@ The source uses a standard LaTeX installation with the packages listed in the pr
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS.txt
-python3 -B -W error verify.py
+OMP_NUM_THREADS=1 python3 -B -W error verify.py
 SOURCE_DATE_EPOCH=0 tectonic -Z deterministic-mode main.tex
 ~~~
 
@@ -44,8 +51,11 @@ The verifier uses the Python standard library. Keep the source beside it for the
 - At order nine the recurrence and polynomial transforms cover 24,310 multisets and 218,790 signed counts. These counts enter the worked example. The verifier also checks the rank-nine pair and 48 affine traces.
 - At order four the verifier enumerates 16,384 words, compares two methods on 120 multisets, and checks the 30 canonical rows against the source. It also checks the rank-76 action, products and traces. Section 3 gives a direct proof of the two inequalities.
 - The verifier tests the long cyclic pair at $3,5,7,11$, the short pair and both scalar choices at $3,5,7$, one free orbit at $2,3,5$, and an example of approximation in a rational matrix algebra. At three it checks the 8,192 elements of the middle group against generators and the 70 full blocks on a 640-dimensional multiplicity space, with 64 required.
+- In the solvable order-four group the checks cover all 262,143 nonzero additive characters in 1,141 orbits. They verify the maximum fixed fraction $1/9$ and ranks $81,57,37,18,0$ on the multiplicity space.
+- For the shorter lists the tests compute exact histograms for the two blocks at $3,5,7$ and all eight coordinates modulo nine. The latter have minimum signed mass $1/70$ at zero. The tests also count matchings for primes from five through 23.
+- At order eight a separate calculation on 256 cosets tests the fusion of the two initial labels and the separation of the mixed pair. This tests permutations with formal coefficients only.
 
-Section 15 separates these tests from the general proofs. Neither finite table is required for the Main Theorem. The script does not construct global unit coefficients, check every simple module, or implement the new families. Appendix B specifies a finite construction for Theorem 2 without a complexity bound.
+Section 15 separates these tests from the general proofs. Neither finite table is required for the Main Theorem. The script does not construct global unit coefficients, check every simple module, or certify the general parameter ranges. Appendix B specifies a finite construction for Theorem 2 without a complexity bound.
 
 ## Correspondence
 

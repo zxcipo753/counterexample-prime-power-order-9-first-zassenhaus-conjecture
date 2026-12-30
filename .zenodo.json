@@ -3,18 +3,20 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485"
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
     }
   ],
-  "description": "For an integer m greater than one, rational conjugacy to a group element holds for every normalized unit of order m in the integral group ring of every finite group exactly when m is prime. For composite orders the least Fitting height of a solvable counterexample is three for prime powers and two otherwise. An order-four example has ambient group of order 2²⁰·3⁵. The construction at orders divisible by two distinct primes realizes any finite list of integral partial augmentations of sum one in a metabelian group. At every composite order one can prescribe a negative entry in all sufficiently large alternating groups and over every finite field in the corresponding special and projective special linear groups. For odd primes, induction from cyclic subgroups realizes sharp discrepancies between the partial augmentations of successive powers. At order p³ a single supported class for a unit can coexist with a negative entry for its pth power. The accompanying Lean 4 archive (PrimePower-lean4-e2e-v112.tar.gz, retained from v1.1.2) proves twelve of the sixteen numbered statements; the Main Theorem and Theorems 4–7 are paper proofs.",
+  "description": "For each integer m greater than one, every normalized unit of order m in the integral group ring of every finite group is rationally conjugate to a group element exactly when m is prime. Among finite solvable counterexamples the minimum Fitting height is three for composite prime powers and two at other composite orders. At order four a group of order 2²⁰·3⁵ suffices. For odd primes p there are two-class examples of order p² in every dimension at least 2p+2 over suitable prime fields. At every composite order a prescribed negative partial augmentation occurs in all sufficiently large alternating groups and all finite simple classical groups of sufficiently large rank, uniformly in the field. The power map on classes always gives the row at exponent j exactly when gcd(m,j) is one or the remaining order m/gcd(m,j) is one or a prime. A single unit supported on one class in its row of partial augmentations can violate the identity at every other power. At order eight its square can have entries 5 and −4.",
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.25752312",
@@ -35,7 +37,8 @@
     {
       "name": "Peng, Qian",
       "orcid": "0009-0009-2486-2485",
-      "type": "ContactPerson"
+      "type": "ContactPerson",
+      "affiliations": []
     }
   ]
 }
