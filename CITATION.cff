@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Please cite the article below when using the manuscript or its verifier."
+message: "Please cite the preprint below when using the manuscript or its verifier."
 type: software
 title: "Rational Conjugacy at Prime-Power Orders in Integral Group Rings"
-version: "1.1.1"
+version: "1.1.2"
 date-released: "2026-12-29"
 authors:
   - family-names: Peng
@@ -12,9 +12,13 @@ authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
+doi: "10.5281/zenodo.25752312"
+url: "https://github.com/zxcipo753/counterexample-prime-power-order-9-first-zassenhaus-conjecture"
 repository-code: "https://github.com/zxcipo753/counterexample-prime-power-order-9-first-zassenhaus-conjecture"
 preferred-citation:
-  type: article
+  type: unpublished
+  version: "1.1.2"
+  doi: "10.5281/zenodo.25752312"
   title: "Rational Conjugacy at Prime-Power Orders in Integral Group Rings"
   authors:
     - family-names: Peng

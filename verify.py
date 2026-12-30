@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact finite checks for Rational Conjugacy at Prime-Power Orders.
 
-Run with Python 3.8+ and assertions enabled. The tests are self-contained.
+Run with Python 3.8+ (also supports -O). The tests are self-contained.
 If main.tex is alongside this script its printed order-four rows are checked
 as well. No test enumerates the coefficients of a unit in the full group ring.
 """
@@ -12,8 +12,11 @@ from itertools import combinations_with_replacement, product
 from math import comb, factorial, gcd, isqrt, prod
 from pathlib import Path
 
-if not __debug__:
-    raise SystemExit("Assertions are required. Run without -O.")
+
+def require(condition, message="Finite check failed"):
+    """Keep every test active under Python optimization."""
+    if not condition:
+        raise AssertionError(message)
 
 
 def order_nine():
@@ -293,14 +296,14 @@ def diag(*blocks):
     k = 0
     for block in blocks:
         for i, row in enumerate(block):
-            assert len(row) == len(block)
+            require(len(row) == len(block))
             out[k+i][k:k+len(row)] = row
         k += len(block)
     return out
 
 
 def add(a, b, sign=1):
-    assert len(a) == len(b) and len(a[0]) == len(b[0])
+    require(len(a) == len(b) and len(a[0]) == len(b[0]))
     return [[x+sign*y for x, y in zip(r, s)] for r, s in zip(a, b)]
 
 
@@ -309,7 +312,7 @@ def sub(a, b):
 
 
 def mul(a, b):
-    assert len(a[0]) == len(b)
+    require(len(a[0]) == len(b))
     c = zero(len(a), len(b[0]))
     rows = [[(j, z) for j, z in enumerate(row) if z] for row in b]
     for i, row in enumerate(a):
@@ -351,7 +354,7 @@ def columns(vs):
 
 def shift(n, last):
     """Multiplication by y in the basis 1,y,...,y^(n-1)."""
-    assert len(last) == n
+    require(len(last) == n)
     a = zero(n, n)
     for i in range(1, n):
         a[i][i-1] = 1
@@ -375,12 +378,12 @@ C4 = (1, 2, 2, 3, 0, 2, 2)
 
 def field_and_roots():
     q, z = 373, 104
-    assert prime(q) and z*z % q == q-1
+    require(prime(q) and z*z % q == q-1)
     for a in (A4, C4):
-        assert sum(a) % 4 == 0 and (a[0]-a[1]) % 4 == 3
-    assert tuple((y-x) % 4 for x, y in zip(A4, C4)) == (0, 0, 0, 0, 0, 2, 2)
-    assert Counter(A4) != Counter(C4)
-    assert all(2*(x-y) % 4 == 0 for x, y in zip(A4, C4))
+        require(sum(a) % 4 == 0 and (a[0]-a[1]) % 4 == 3)
+    require(tuple((y-x) % 4 for x, y in zip(A4, C4)) == (0, 0, 0, 0, 0, 2, 2))
+    require(Counter(A4) != Counter(C4))
+    require(all(2*(x-y) % 4 == 0 for x, y in zip(A4, C4)))
     roots = {(i, j) for i in range(7) for j in range(7) if i != j}
     seen, todo = {(0, 1)}, [(0, 1)]
     while todo:
@@ -389,7 +392,7 @@ def field_and_roots():
             if r == i or s == j:
                 seen.add((r, s))
                 todo.append((r, s))
-    assert seen == roots and len(roots) == 42
+    require(seen == roots and len(roots) == 42)
     # Traverse the dual plane under elementary determinant-one shears.
     seen, todo = {(1, 0)}, [(1, 0)]
     while todo:
@@ -398,10 +401,10 @@ def field_and_roots():
             if v not in seen:
                 seen.add(v)
                 todo.append(v)
-    assert len(seen) == q*q-1 and sum(i == 0 for i, j in seen) == q-1
-    assert all(len({i*pow(z, j, q) % q for j in range(4)}) == 4
-               for i in range(1, q))
-    assert 9*(len(roots)-1) == 369 < q+1
+    require(len(seen) == q*q-1 and sum(i == 0 for i, j in seen) == q-1)
+    require(all(len({i*pow(z, j, q) % q for j in range(4)}) == 4
+               for i in range(1, q)))
+    require(9*(len(roots)-1) == 369 < q+1)
     print("SL_7(F_373)  42 roots, 139128 nonzero plane weights, short-block bound 369/374")
 
 
@@ -423,20 +426,20 @@ def weights():
         row = table[tuple(sorted(v))]
         for x, s in ((A4, 2), (C4, -1)):
             row[sum(i*j for i, j in zip(x, v)) % 4] += s
-    assert len(table) == comb(10, 3) == 120
+    require(len(table) == comb(10, 3) == 120)
     for mu in combinations_with_replacement(range(4), 7):
         r = table[mu]
         # Independent recurrence on the last coordinate.
-        assert r == [2*x-y for x, y in zip(hist(mu, A4), hist(mu, C4))]
-        assert sum(r) == factorial(7)//prod(factorial(t) for t in Counter(mu).values())
-        assert min(r) >= 0 and 21*r[0] >= 2*sum(r)
+        require(r == [2*x-y for x, y in zip(hist(mu, A4), hist(mu, C4))])
+        require(sum(r) == factorial(7)//prod(factorial(t) for t in Counter(mu).values()))
+        require(min(r) >= 0 and 21*r[0] >= 2*sum(r))
         canonical = tuple(sorted((i+sum(mu)) % 4 for i in mu))
-        assert sum(canonical) % 4 == 0 and r == table[canonical]
+        require(sum(canonical) % 4 == 0 and r == table[canonical])
     small = {mu: r for mu, r in table.items() if sum(mu) % 4 == 0}
-    assert len(small) == 30 and sum(map(sum, small.values())) == 4**6
-    assert [sum(r[i] == 0 for r in small.values()) for i in range(4)] == [0, 4, 3, 4]
-    assert min(Q(r[0], sum(r)) for r in table.values()) == Q(2, 21)
-    assert small[0, 0, 0, 0, 0, 1, 3] == [4, 10, 18, 10]
+    require(len(small) == 30 and sum(map(sum, small.values())) == 4**6)
+    require([sum(r[i] == 0 for r in small.values()) for i in range(4)] == [0, 4, 3, 4])
+    require(min(Q(r[0], sum(r)) for r in table.values()) == Q(2, 21))
+    require(small[0, 0, 0, 0, 0, 1, 3] == [4, 10, 18, 10])
     print("Order 4 weights  16384 words, 120 multisets, 30 canonical rows, min W0/L = 2/21")
     return small
 
@@ -448,10 +451,10 @@ def multiplicity_matrices():
     # Columns v,yv,y^2v,w-yv and their inverse coordinates.
     change = columns([[1, 0, 0, 0], [0, 1, 0, 0], [-2, -2, 0, 1], [0, -1, 1, 0]])
     inv = [[1, 0, 0, 2], [0, 1, 1, 2], [0, 0, 0, 1], [0, 0, 1, 0]]
-    assert mul(change, inv) == eye(4)
+    require(mul(change, inv) == eye(4))
     d = mm(inv, y, change)
-    assert d == [[0, 0, -4, 2], [1, 0, -6, 2], [0, 1, -4, 0], [0, 0, 0, 0]]
-    assert power(one_plus(d), 4) == eye(4)
+    require(d == [[0, 0, -4, 2], [1, 0, -6, 2], [0, 1, -4, 0], [0, 0, 0, 0]])
+    require(power(one_plus(d), 4) == eye(4))
     # Two D copies and z0. New basis in the exact order used in the proof.
     m = eye(9)
     m[0][1] = m[0][5] = m[4][0] = m[8][0] = 1
@@ -464,7 +467,7 @@ def multiplicity_matrices():
     for j in (4, 8):
         mi[j][0] = -1
         mi[j][1] = mi[j][5] = 1
-    assert mul(m, mi) == eye(9)
+    require(mul(m, mi) == eye(9))
     core = one_plus(mm(mi, diag([[0]], d, d), m))
     z = diag(eye(3), one_plus(shift(2, [-2, -2])))
     u1 = diag(one_plus(shift(3, [-4, -6, -4])), [[-1]], z)
@@ -477,12 +480,12 @@ def multiplicity_matrices():
     grade = [0]+[1]*9+[2]*9
     swap = [0]+list(range(10, 19))+list(range(1, 10))
     for i, j in product(range(19), repeat=2):
-        assert (v[i][j]-u[i][j]) % (4 if grade[i] == grade[j] else 2) == 0
-        assert v[i][j] == v[swap[i]][swap[j]]
-        assert u[i][j] == u[swap[i]][swap[j]]
+        require((v[i][j]-u[i][j]) % (4 if grade[i] == grade[j] else 2) == 0)
+        require(v[i][j] == v[swap[i]][swap[j]])
+        require(u[i][j] == u[swap[i]][swap[j]])
     for t, traces in ((u, [19, 3, 3, 3]), (v, [19, 7, 3, 7])):
-        assert power(t, 4) == eye(19)
-        assert [trace(power(t, i)) for i in range(4)] == traces
+        require(power(t, 4) == eye(19))
+        require([trace(power(t, i)) for i in range(4)] == traces)
     return u, v, grade
 
 
@@ -546,9 +549,9 @@ def action_on_lattice():
                     h, l = root3(a[j], (b-1)*diff)
                 s += factor*h
                 t += factor*l
-            assert s % 4 == t % 4 == 0
+            require(s % 4 == t % 4 == 0)
             out.append((s//4, t//4))
-        assert out[0][1] == 0 and all(out[j+9] == conj(out[j]) for j in range(1, 10))
+        require(out[0][1] == 0 and all(out[j+9] == conj(out[j]) for j in range(1, 10)))
         return [out[0][0]]+[x for x, y in out[1:10]]+[y for x, y in out[1:10]]
 
     blocks = [columns([kernel(b, k) for k in idx]) for b in range(4)]
@@ -569,17 +572,17 @@ def action_on_lattice():
             for i, row in enumerate(mat):
                 a[19*dest+i][19*c:19*(c+1)] = row
         action[b, j] = a
-        assert mul(t, a) == mul(a, t)
+        require(mul(t, a) == mul(a, t))
     for g, h1 in product(h, repeat=2):
-        assert mul(action[g], action[h1]) == action[hmul(g, h1)]
-        assert mul(h_matrix(*g), h_matrix(*h1)) == h_matrix(*hmul(g, h1))
-    assert len({str(h_matrix(*g)) for g in h}) == 12
+        require(mul(action[g], action[h1]) == action[hmul(g, h1)])
+        require(mul(h_matrix(*g), h_matrix(*h1)) == h_matrix(*hmul(g, h1)))
+    require(len({str(h_matrix(*g)) for g in h}) == 12)
     a = diag(*[[[pow(104, x, 373)]] for x in A4])
     c = diag(*[[[pow(104, x, 373)]] for x in C4])
-    assert rem(mul(a, h_matrix(1, 0)), 373) == c
-    assert all(mul(a, h_matrix(*g)) == mul(h_matrix(*g), a) for g in h)
-    assert rem(power(a, 2), 373) == rem(power(c, 2), 373)
-    assert len(t) == 76 and power(t, 4) == eye(76)
+    require(rem(mul(a, h_matrix(1, 0)), 373) == c)
+    require(all(mul(a, h_matrix(*g)) == mul(h_matrix(*g), a) for g in h))
+    require(rem(power(a, 2), 373) == rem(power(c, 2), 373))
+    require(len(t) == 76 and power(t, 4) == eye(76))
     # Check the graph traces by counting group basis vectors directly.
     for j in (1, 2, 3):
         tj = power(t, j)
@@ -587,7 +590,7 @@ def action_on_lattice():
             left = trace(mul(action[s], tj))
             right = sum(2*(hmul(s, g) == g) -
                         (hmul(s, g) == hmul(g, (j % 2, 0))) for g in h)
-            assert left == right
+            require(left == right)
     # Induction with the commuting a on the finite subgroup H x <a>.
     # On each of its four H-cosets the action is s_H*t^j if i == j,
     # and all four cosets move otherwise. Independently count fixed
@@ -602,12 +605,12 @@ def action_on_lattice():
             actual = 4*trace(mul(action[s[0]], tj)) if s[1] == j else 0
             expected = sum(2*(kmul(s, g) == kmul(g, aj)) -
                            (kmul(s, g) == kmul(g, cj)) for g in small)
-            assert actual == expected
+            require(actual == expected)
     # The H-trivial top at 2 sees one line on the input H.
     aug = [[int(i % 19 == 0) for i in range(76)]]
-    assert all(mul(aug, a) == aug for a in action.values())
-    assert mul(aug, t) == aug
-    assert trace(add(add(eye(76), action[0, 1]), action[0, 2])) == 3*(2+9*2)
+    require(all(mul(aug, a) == aug for a in action.values()))
+    require(mul(aug, t) == aug)
+    require(trace(add(add(eye(76), action[0, 1]), action[0, 2])) == 3*(2+9*2))
     print("A4 x C4  integral 76 by 76 action, fourth power, 144 group products, 36 graph traces")
     print("Induction to H x <a>  144 traces at nonidentity external coordinates")
 
@@ -618,8 +621,8 @@ def poly(p):
     f = p*(p-1)
     big = [sum(comb(p*i, j) for i in range(p)) for j in range(f+1)]
     small = [comb(p, j+1) for j in range(p)]
-    assert big[-1] == small[-1] == 1
-    assert not any(a % p for a in big[:-1]+small[:-1])
+    require(big[-1] == small[-1] == 1)
+    require(not any(a % p for a in big[:-1]+small[:-1]))
     return big, small
 
 
@@ -637,7 +640,7 @@ def extension(big, small, j):
     for i in range(s):
         c[f-s+i][f+i] = -1
         ci[f-s+i][f+i] = 1
-    assert mul(c, ci) == eye(f+d)
+    require(mul(c, ci) == eye(f+d))
     order = list(range(f))+list(range(f+s, f+d))+list(range(f, f+s))
     yn = mm(ci, y, c)
     t = one_plus([[yn[a][b] for b in order] for a in order])
@@ -655,7 +658,7 @@ def chains(p, first, all_powers=True):
     lens, perm, off = [], [], 0
     ts = [0]*n
     for a, sizes in pieces:
-        assert sum(sizes) == len(a)
+        require(sum(sizes) == len(a))
         pos = 0
         for sz in sizes:
             lens.append(sz)
@@ -663,16 +666,16 @@ def chains(p, first, all_powers=True):
             pos += sz
         off += len(a)
         expected = diag(*(one_plus(shift(sz, [0]*sz)) for sz in sizes))
-        assert rem(a, p) == expected
+        require(rem(a, p) == expected)
         if all_powers:
             current = eye(len(a))
             for j in range(n):
                 ts[j] += trace(current)
                 current = mul(current, a)
-            assert current == eye(len(a))
-    assert off == p**3
+            require(current == eye(len(a)))
+    require(off == p**3)
     if all_powers:
-        assert ts == [p**3]+[0 if first or j % p == 0 else p for j in range(1, n)]
+        require(ts == [p**3]+[0 if first or j % p == 0 else p for j in range(1, n)])
     if p > 5:
         return sorted(lens), None, ts
     z = diag(*(a for a, _ in pieces))
@@ -687,43 +690,43 @@ def affmul(g, h, p):
 
 
 def odd(p, extended=False):
-    assert prime(p) and p % 2
+    require(prime(p) and p % 2)
     n = p*p
     N = 64*p**5
-    assert N % n == 0 and (N//n)*n*(n-1)//2 % n == 0
+    require(N % n == 0 and (N//n)*n*(n-1)//2 % n == 0)
     scaled = 16*p**4*(Q(2, N)+Q(2*p, N-2))
-    assert scaled == Q(1, 2) + Q(1, 2*p) + Q(1, N-2)
-    assert scaled <= Q(31103, 46650) < 1
+    require(scaled == Q(1, 2) + Q(1, 2*p) + Q(1, N-2))
+    require(scaled <= Q(31103, 46650) < 1)
     fields = {3: (6771776383, 1573601794),
               5: (5039974800551, 97311907831),
               7: (398014035225731, 11579205466843)}
     if p in fields:
         q, zeta = fields[p]
-        assert prime(q) and q > (1+p**3)*N*(N-1) and (q-1) % n == 0
-        assert pow(zeta, n, q) == 1 != pow(zeta, p, q)
+        require(prime(q) and q > (1+p**3)*N*(N-1) and (q-1) % n == 0)
+        require(pow(zeta, n, q) == 1 != pow(zeta, p, q))
         base = [N//n]*n
         changed = base.copy()
         for i in range(1, p):
             changed[0] -= 1
             changed[p*i] += 1
-        assert base != changed and min(changed) > 0
+        require(base != changed and min(changed) > 0)
         for counts in (base, changed):
-            assert sum(counts) == N and sum(i*c for i,c in enumerate(counts)) % n == 0
-        assert all(sum(base[i::p]) == sum(changed[i::p]) for i in range(p))
-    assert (1-3*Q(n-1, 4*n))/n >= Q(1, 4*n)
+            require(sum(counts) == N and sum(i*c for i,c in enumerate(counts)) % n == 0)
+        require(all(sum(base[i::p]) == sum(changed[i::p]) for i in range(p)))
+    require((1-3*Q(n-1, 4*n))/n >= Q(1, 4*n))
     full = p <= 7 or extended
     l1, u, tr_u = chains(p, True, full)
     l2, v, tr_v = chains(p, False, full)
-    assert l1 == l2 and sum(l1) == p**3
+    require(l1 == l2 and sum(l1) == p**3)
     if p <= 5:
-        assert rem(u, p) == rem(v, p)
+        require(rem(u, p) == rem(v, p))
     if full:
         group = list(product(range(p), range(1, p)))
         squares = {i*i % p for i in range(1, p)}
         signs = {b: 1 if b in squares else -1 for b in range(1, p)}
-        assert sum(signs.values()) == 0
+        require(sum(signs.values()) == 0)
         for b, k in product(range(1, p), repeat=2):
-            assert signs[b]*signs[k] == signs[b*k % p]
+            require(signs[b]*signs[k] == signs[b*k % p])
         for s in group:
             a, b = s
             fixes = sum((a+b*i) % p == i for i in range(p))
@@ -732,23 +735,23 @@ def odd(p, extended=False):
                 graph = sum((affmul(s, g, p) == g) -
                             (affmul(s, g, p) == affmul(g, (j % p, 1), p))
                             for g in group)
-                assert actual == graph
+                require(actual == graph)
     if p == 3:
         # Form the whole tensor action once, independently of its two traces.
         m = p**3
         D = [[v[i][j]*(a == b)+(u[i][j]-v[i][j])//p
               for j in range(m) for b in range(p)] for i in range(m) for a in range(p)]
-        assert power(D, n) == eye(p*m)
+        require(power(D, n) == eye(p*m))
         current = eye(p*m)
         for j in range(1, n):
             current = mul(current, D)
             for a, b in group:
                 ix = [p*(l//p)+(a+b*(l % p)) % p for l in range(m*p)]
-                assert all(current[ix[r]][ix[s]] == current[r][s]
-                           for r in range(m*p) for s in range(m*p))
+                require(all(current[ix[r]][ix[s]] == current[r][s]
+                           for r in range(m*p) for s in range(m*p)))
                 actual = signs[b]*sum(current[i][ix[i]] for i in range(p*m))
-                assert actual == (0 if not j % p else (6 if (a, b) == (0, 1)
-                                                         else -3 if b == 1 else 0))
+                require(actual == (0 if not j % p else (6 if (a, b) == (0, 1)
+                                                         else -3 if b == 1 else 0)))
     what = "chains, orders, all traces" if full else "chains and reductions"
     print("Odd p = %d  rank %d, %s" % (p, p**3, what))
 
@@ -772,15 +775,15 @@ def swap_check():
             changed[0], changed[9] = 3, 6
             for xs in (balanced, changed):
                 sums = [sum(v) for v in zip(*(character(x) for x in xs))]
-                assert sums == ([0]*6 if xs == balanced else
+                require(sums == ([0]*6 if xs == balanced else
                                 [x+y-2*z for x, y, z in
-                                 zip(character(3), character(6), character(0))])
+                                 zip(character(3), character(6), character(0))]))
                 for a in range(18):
                     for b in range(a):
                         counts = Counter(xs)
                         counts[xs[a]] -= 1
                         counts[xs[b]] -= 1
-                        assert sum(abs(counts[i]-2) for i in range(9)) <= 6
+                        require(sum(abs(counts[i]-2) for i in range(9)) <= 6)
     print("Swap estimate  all 48 frequency and unit-difference pairs modulo 9")
 
 
@@ -811,7 +814,7 @@ def shear_word(a, b, c, d):
 
     w = O if det2(d) else I
     C, D = add(c, mul(w, a)), add(d, mul(w, b))
-    assert det2(D)
+    require(det2(D))
     g = sub(a, mm(b, inv2(D), C))
     word = [lo(sub(O, w)), hi(mul(b, inv2(D))), lo(mul(C, inv2(g)))]
     # Two column updates for D-I, with a grid detour if needed.
@@ -831,12 +834,12 @@ def shear_word(a, b, c, d):
         d1 = add(I, mul(x, y))
         s = inv2(d1)
         factors = [hi(sub(O, mul(y, s))), lo(x), hi(y), lo(sub(O, mul(s, x)))]
-        assert mm(eye(4), *map(one_plus, factors)) == diag(sub(I, mm(y, s, x)), d1)
+        require(mm(eye(4), *map(one_plus, factors)) == diag(sub(I, mm(y, s, x)), d1))
         word.extend(factors)
     original = four(a, b, c, d)
     ratio = mul(mm(eye(4), *(sub(eye(4), t) for t in reversed(word))), original)
-    assert ratio == diag([r[:2] for r in ratio[:2]], I)
-    assert det2([r[:2] for r in ratio[:2]])
+    require(ratio == diag([r[:2] for r in ratio[:2]], I))
+    require(det2([r[:2] for r in ratio[:2]]))
     return word
 
 
@@ -859,17 +862,17 @@ def conjugate(word, a):
     L = eye(len(a))
     R = eye(len(a))
     for t in word:
-        assert mul(t, t) == zero(len(a), len(a))
+        require(mul(t, t) == zero(len(a), len(a)))
         L = mul(L, one_plus(t))
         R = mul(sub(eye(len(a)), t), R)
-    assert mul(L, R) == eye(len(a))
+    require(mul(L, R) == eye(len(a)))
     return mm(L, a, R)
 
 
 def patching():
     I, O = eye(2), zero(2, 2)
     a = diag(I, [[0, -6], [Q(1, 6), 0]])
-    assert power(a, 4) == eye(4)
+    require(power(a, 4) == eye(4))
     primes = (2, 3)
     # The first local word needs a pivot. The second has a singular first
     # column replacement on the direct path from I to the desired D.
@@ -877,8 +880,8 @@ def patching():
              3: shear_word(I, O, [[1, 2], [0, 1]], [[0, 1], [Q(1, 3), 0]])}
     targets = {p: conjugate(local[p], a) for p in primes}
     for p, t in targets.items():
-        assert all(val(x, p) >= 0 for row in t for x in row)
-        assert min(val(x, p) for row in a for x in row) < 0
+        require(all(val(x, p) >= 0 for row in t for x in row))
+        require(min(val(x, p) for row in a for x in row) < 0)
     words = [(p, t) for p in primes for t in local[p]]
     h = len(words)
     b, k, modulus = {}, {}, {}
@@ -901,14 +904,14 @@ def patching():
     for p, t in words:
         r = [[approximate(p, x) for x in row] for row in t]
         for other in primes:
-            assert all(val(r[i][j]-(t[i][j] if other == p else 0), other) >= k[other]
-                       for i, j in product(range(4), repeat=2))
+            require(all(val(r[i][j]-(t[i][j] if other == p else 0), other) >= k[other]
+                       for i, j in product(range(4), repeat=2)))
         global_word.append(r)
     res = conjugate(global_word, a)
-    assert all(Q(x).denominator == 1 for row in res for x in row)
-    assert power(res, 4) == eye(4) and power(res, 2) != eye(4)
+    require(all(Q(x).denominator == 1 for row in res for x in row))
+    require(power(res, 4) == eye(4) and power(res, 2) != eye(4))
     for p in primes:
-        assert all(val(x, p) > 0 for row in sub(res, targets[p]) for x in row)
+        require(all(val(x, p) > 0 for row in sub(res, targets[p]) for x in row))
     print("Patching  two rational local words, full-corner identities, CRT, integral order 4")
 
 
@@ -923,12 +926,12 @@ def printed_rows(rows):
     printed = {}
     for line in data.strip().splitlines():
         fields = [s.strip() for s in line.rstrip("\\").split("&")]
-        assert len(fields) == 10
+        require(len(fields) == 10)
         for offset in (0, 5):
             word = tuple(map(int, fields[offset]))
-            assert len(word) == 7 and word not in printed
+            require(len(word) == 7 and word not in printed)
             printed[word] = list(map(int, fields[offset+1:offset+5]))
-    assert printed == rows, "The printed order-four table differs from the counts"
+    require(printed == rows, "The printed order-four table differs from the counts")
     print("All 30 normalized rows agree with main.tex.")
 
 
@@ -936,7 +939,7 @@ def check_orbit_blocks(p, top):
     """On one complement character test the cyclic norm before and after
     adjoining n slots for a full orbit. No simple SL_N-module is assumed."""
     n, r = p*p, len(top)
-    assert r == 1 + (8 if p == 2 else p**3)
+    require(r == 1 + (8 if p == 2 else p**3))
     t = rem(top, p)
     # On H alone the norm is zero. On n slots the cyclic shift with
     # transition t has norm columns (x,tx,...,t^(n-1)x) for slot zero.
@@ -945,14 +948,14 @@ def check_orbit_blocks(p, top):
     cols = [eye(r)]
     for _ in range(1, n):
         cols.append(rem(mul(t, cols[-1]), p))
-    assert rem(mul(t, cols[-1]), p) == eye(r)
-    assert all(sum(c[i][j] for c in cols) % p == 0
-               for i in range(r) for j in range(r))
-    assert cols[0] == eye(r)
+    require(rem(mul(t, cols[-1]), p) == eye(r))
+    require(all(sum(c[i][j] for c in cols) % p == 0
+               for i in range(r) for j in range(r)))
+    require(cols[0] == eye(r))
     for i in range(n):
-        assert rem(mul(cols[i], cols[-i % n]), p) == eye(r)
+        require(rem(mul(cols[i], cols[-i % n]), p) == eye(r))
     required = r - 1
-    assert n*r - n*required == n
+    require(n*r - n*required == n)
     print(f"p={p}: cyclic norm ranks 0 on the input and {r} on a full orbit,"
           f" {required} blocks required there")
 
@@ -960,7 +963,7 @@ def check_orbit_blocks(p, top):
 def binary_projector(p):
     """Exact multiplication in Q[C], in the group basis (1,r_-)."""
     C = (1, p-1)
-    assert len(set(C)) == 2 and p % 2 == 1
+    require(len(set(C)) == 2 and p % 2 == 1)
 
     def times(x, y):
         out = [Fraction(0), Fraction(0)]
@@ -970,11 +973,11 @@ def binary_projector(p):
 
     # e = (1 - r_-)/2, where r_- is a basis element, not a coefficient.
     e = (Fraction(1, len(C)), Fraction(-1, len(C)))
-    assert e == (Fraction(1, 2), Fraction(-1, 2))
-    assert times(e, e) == e
-    assert sum(e) == 0 and times((0, 1), e) == tuple(-c for c in e)
+    require(e == (Fraction(1, 2), Fraction(-1, 2)))
+    require(times(e, e) == e)
+    require(sum(e) == 0 and times((0, 1), e) == tuple(-c for c in e))
     reduced = tuple(c.numerator*pow(c.denominator, -1, p) % p for c in e)
-    assert tuple(c % p for c in times(reduced, reduced)) == reduced
+    require(tuple(c % p for c in times(reduced, reduced)) == reduced)
     n, D, M = p*p, (p-2)*p*p, 2**(p*(p-1))
     # Ranks in units of |G| for the induced terms. No group enumeration.
     ge = Fraction(1, len(C))
@@ -983,9 +986,9 @@ def binary_projector(p):
     rank_Y = Fraction(rank_B0, p*len(C))
     rank_B1 = 1 + rank_Y
     rank_C1 = (p-2)*n*ge
-    assert ge == Fraction(1, 2)
-    assert rank_Y == D*ge == rank_C1 and rank_B1 - rank_C1 == 1
-    assert M > 1+D and M > 1+n*((p-1)//2)
+    require(ge == Fraction(1, 2))
+    require(rank_Y == D*ge == rank_C1 and rank_B1 - rank_C1 == 1)
+    require(M > 1+D and M > 1+n*((p-1)//2))
     print(f"p={p}: binary e=(1-r_-)/2, e^2=e over Q and modulo p")
 
 
@@ -1028,9 +1031,9 @@ def solvable():
         E, F = polynomial(p, 1), polynomial(p, p)
         J = {'E': E, 'yE': [0] + E, 'y': [0, 1]}[kind]
         N, b = len(F) - 1, len(J) - 1
-        assert 1 <= s <= b and N == p * (p - 1)
+        require(1 <= s <= b and N == p * (p - 1))
         for poly in F, J:
-            assert poly[-1] == 1 and all(a % p == 0 for a in poly[:-1])
+            require(poly[-1] == 1 and all(a % p == 0 for a in poly[:-1]))
         B = identity(N + b)
         y = list(B[1:N]) + [{i: -a for i, a in enumerate(F[:-1]) if a}]
         y[-1][N + b - s] = 1
@@ -1047,7 +1050,7 @@ def solvable():
             spec = [('E', s) for s in range(1, p - 1)]
             lines = p - 2
         else:
-            assert which == 'Q'
+            require(which == 'Q')
             spec = [('y', 1)] + [('yE', s) for s in range(2, p - 1)]
             lines = p - 1
         raw, chains = [], []
@@ -1068,10 +1071,10 @@ def solvable():
         chains.sort(key=len, reverse=True)
         basis = tuple(col for ch in chains for col in ch)
         D = len(raw)
-        assert len(basis) == D == (p - 2) * p * p
+        require(len(basis) == D == (p - 2) * p * p)
         pos = {next(i for i, a in v.items() if a == 1): j
                for j, v in enumerate(basis)}
-        assert sorted(pos) == list(range(D))
+        require(sorted(pos) == list(range(D)))
         inverse = []
         for i in range(D):
             col = {pos[i]: 1}
@@ -1079,28 +1082,28 @@ def solvable():
                 if k != i:
                     col[pos[k]] = -a
             inverse.append(col)
-        assert multiply(basis, inverse) == multiply(inverse, basis) == identity(D)
+        require(multiply(basis, inverse) == multiply(inverse, basis) == identity(D))
         mat = multiply(inverse, multiply(raw, basis))
         expected = []
         for ch in chains:
             for j in range(len(ch)):
                 i = len(expected)
                 expected.append({i: 1, i + 1: 1} if j + 1 < len(ch) else {i: 1})
-        assert reduction(mat, p) == tuple(expected)
+        require(reduction(mat, p) == tuple(expected))
         return mat, tuple(map(len, chains))
 
     def cyclic(p):
         P, lengths = assemble(p, 'P')
         Q, other = assemble(p, 'Q')
-        assert lengths == other and reduction(P, p) == reduction(Q, p)
+        require(lengths == other and reduction(P, p) == reduction(Q, p))
         n, D = p * p, len(P)
-        assert (p - 1) ** (p * (p - 1)) > D + 1
+        require((p - 1) ** (p * (p - 1)) > D + 1)
         U = W = identity(D)
         for j in range(1, n + 1):
             U, W = multiply(P, U), multiply(Q, W)
-            assert trace(U) == (D if j == n else 0)
-            assert trace(W) == (D if j == n else p if j % p else 0)
-        assert U == W == identity(D)
+            require(trace(U) == (D if j == n else 0))
+            require(trace(W) == (D if j == n else p if j % p else 0))
+        require(U == W == identity(D))
         print(f'p={p}: rank {D}, common chain lengths {lengths}, '
               f'all {n} powers and both traces OK')
         return P, Q
@@ -1111,14 +1114,14 @@ def solvable():
         T = []
         for i in range(D):
             diff = add(P[i], Q[i], -1)
-            assert all(a % p == 0 for a in diff.values())
+            require(all(a % p == 0 for a in diff.values()))
             common = {p * j + y: a // p for j, a in diff.items() for y in range(p)}
             for x in range(p):
                 T.append(add(common, {p * j + x: a for j, a in Q[i].items()}))
         powers = [identity(p * D)]
         for _ in range(p * p):
             powers.append(multiply(T, powers[-1]))
-        assert powers[9] == powers[0] and powers[3] != powers[0]
+        require(powers[9] == powers[0] and powers[3] != powers[0])
         H = list(product(range(p), (1, -1)))
 
         def compose(g, f):
@@ -1129,12 +1132,12 @@ def solvable():
             shift, scale = g
             W = tuple({p * i + (shift + scale * x) % p: scale}
                       for i in range(D) for x in range(p))
-            assert multiply(T, W) == multiply(W, T)
+            require(multiply(T, W) == multiply(W, T))
             for j in range(1, 9):
                 # Direct fixed-point counts for the two H-graphs.
                 pos = sum(compose(g, y) == y for y in H)
                 neg = sum(compose(g, y) == compose(y, (j % p, 1)) for y in H)
-                assert trace(multiply(W, powers[j])) == pos - neg
+                require(trace(multiply(W, powers[j])) == pos - neg)
                 checks += 1
         print(f'p=3: integral correction rank {p*D}, {checks} affine trace comparisons OK')
 
@@ -1159,7 +1162,7 @@ def solvable():
                 unseen.remove(x)
                 x = perm[x]
                 size += 1
-            assert x == start
+            require(x == start)
             sizes[size] += 1
         return dict(sizes)
 
@@ -1167,13 +1170,13 @@ def solvable():
         """Exact group checks on K and on the generators acting on V for p=3."""
         L = range(64)
         A = list(map(action9, L))
-        assert sorted(A) == list(L) and orbits(A) == {1: 1, 9: 7}
+        require(sorted(A) == list(L) and orbits(A) == {1: 1, 9: 7})
         inv = [A.index(i) for i in L]
         dual = [sum(parity(f & inv[1 << j]) << j for j in range(6)) for f in L]
-        assert orbits(dual) == {1: 1, 9: 7}
+        require(orbits(dual) == {1: 1, 9: 7})
         for i, j in product(L, repeat=2):
-            assert A[i ^ j] == A[i] ^ A[j]
-            assert parity(i & j) == parity(A[i] & dual[j])
+            require(A[i ^ j] == A[i] ^ A[j])
+            require(parity(i & j) == parity(A[i] & dual[j]))
         # (v,a^j)(w,a^k)=(v+a^j w,a^(j+k)). V represented by 64-tuples.
         zero = (0,) * 64
         h = (1,) + (0,) * 63
@@ -1188,11 +1191,11 @@ def solvable():
         aj = cj = (zero, 0)
         for j in range(1, 10):
             aj, cj = semimul(aj, a), semimul(cj, c)
-            assert (aj == cj) == (j % 3 == 0)
-            assert (aj == (zero, 0)) == (cj == (zero, 0)) == (j == 9)
+            require((aj == cj) == (j % 3 == 0))
+            require((aj == (zero, 0)) == (cj == (zero, 0)) == (j == 9))
             # Every column of 1-a^j has zero coordinate at index 0.
-            assert all((i == 0) == (iterate(action9, j, i) == 0) for i in L)
-            assert cj[0][0] == j % 3
+            require(all((i == 0) == (iterate(action9, j, i) == 0) for i in L))
+            require(cj[0][0] == j % 3)
 
         def mul(g, k):
             z, x, f = g
@@ -1208,7 +1211,7 @@ def solvable():
             return z, A[x], dual[f]
 
         K = list(product(range(2), L, L))
-        assert len(K) == 8192 and len({auto(k) for k in K}) == len(K)
+        require(len(K) == 8192 and len({auto(k) for k in K}) == len(K))
         generators = [(1, 0, 0)] + [(0, 1 << j, 0) for j in range(6)]
         generators += [(0, 0, 1 << j) for j in range(6)]
         # The six basis indices determine the linear permutation part.
@@ -1216,16 +1219,16 @@ def solvable():
         # determine j and f, so the action on V is faithful.
         indices = tuple(1 << j for j in range(6))
         parts = {tuple(iterate(action9, j, i) for i in indices) for j in range(9)}
-        assert len(parts) == 9
+        require(len(parts) == 9)
         for basis in parts:
-            assert len({tuple(parity(f & i) for i in basis) for f in L}) == len(L)
+            require(len({tuple(parity(f & i) for i in basis) for f in L}) == len(L))
         # For p=3 the central scalar acts as -1 on V, so [C,V] = V.
-        assert {(-x - x) % 3 for x in range(3)} == {0, 1, 2}
+        require({(-x - x) % 3 for x in range(3)} == {0, 1, 2})
         fibres, central, forms = Counter(), [], set()
         commutators, derived_image = set(), set()
         for k in K:
-            assert mul(inverse(k), k) == (0, 0, 0)
-            assert iterate(auto, 9, k) == k
+            require(mul(inverse(k), k) == (0, 0, 0))
+            require(iterate(auto, 9, k) == k)
             if auto(k) == k:
                 central.append(k)
             # [a,K] maps onto K/C, and the cyclic action there is faithful.
@@ -1234,21 +1237,21 @@ def solvable():
             fibres[dif[1:]] += 1
             form = []
             for g in generators:
-                assert auto(mul(k, g)) == mul(auto(k), auto(g))
+                require(auto(mul(k, g)) == mul(auto(k), auto(g)))
                 comm = mul(mul(k, g), inverse(mul(g, k)))
-                assert comm[1:] == (0, 0)
+                require(comm[1:] == (0, 0))
                 commutators.add(comm)
                 form.append(comm[0])
             forms.add(tuple(form))
-        assert central == [(0, 0, 0), (1, 0, 0)]
-        assert commutators == set(central)
-        assert derived_image == set(product(L, L))
-        assert all(any(iterate(auto, j, g)[1:] != g[1:] for g in generators)
-                   for j in range(1, 9))
-        assert len(fibres) == len(forms) == 64 ** 2 and set(fibres.values()) == {2}
-        assert len(K) * 9 * 3**64 == 2**13 * 3**66
+        require(central == [(0, 0, 0), (1, 0, 0)])
+        require(commutators == set(central))
+        require(derived_image == set(product(L, L)))
+        require(all(any(iterate(auto, j, g)[1:] != g[1:] for g in generators)
+                   for j in range(1, 9)))
+        require(len(fibres) == len(forms) == 64 ** 2 and set(fibres.values()) == {2})
+        require(len(K) * 9 * 3**64 == 2**13 * 3**66)
         # Bound on weight fraction and both strict inequalities after clearing denominators.
-        assert 2 * 64 * 64 == len(K) and 64 - 1 - 9 > 0 and 1 + 9 < 64
+        require(2 * 64 * 64 == len(K) and 64 - 1 - 9 > 0 and 1 + 9 < 64)
         print('p=3: faithful action, [K,K]=C and [a,K]C=K for the height-three example')
         print('p=3: K of size 8192, 4096 commutator forms, '
               '4096 fibres of size two, classes and powers OK')
@@ -1256,19 +1259,19 @@ def solvable():
         # The K-orbit of the first coordinate weight consists of ±coordinate weights.
         # It attains the bound: 2 fixed weights and 14 free cycles of length nine.
         weights = {(x, (-1)**z) for z, x, f in K}
-        assert len(weights) == 128
+        require(len(weights) == 128)
         fixed = [(x, s) for x, s in weights if iterate(action9, 3, x) == x]
-        assert sorted(fixed) == [(0, -1), (0, 1)]
+        require(sorted(fixed) == [(0, -1), (0, 1)])
         free = (len(weights) - len(fixed)) // 9
-        assert free == 14
+        require(free == 14)
         ma = [free] * 9
         mc = [free] * 9
         for _, sign in fixed:
             ma[0] += 1
             mc[3 * sign % 9] += 1
         row = [2 * b - d for b, d in zip(ma, mc)]
-        assert row == [18, 14, 14, 13, 14, 14, 13, 14, 14]
-        assert sum(row) == len(weights)
+        require(row == [18, 14, 14, 13, 14, 14, 13, 14, 14])
+        require(sum(row) == len(weights))
         print('p=3: sample 128-weight action, signed multiplicities', row)
 
     def affine_families(p):
@@ -1276,19 +1279,19 @@ def solvable():
         n, s = p * p, (p - 1) // 2
         M = 2 ** (p * (p - 1))
         D = (p - 2) * n
-        assert M > 1 + max(D, s * n)
+        require(M > 1 + max(D, s * n))
         for b in (1, 2, 1000):
             l = 1
             while M**l <= 1 + b * max(D, s * n):
                 l += 1
-            assert M**l > 1 + b * D and M**l > 1 + b * s * n
-            assert (1 + b * s) - b * s == 1
+            require(M**l > 1 + b * D and M**l > 1 + b * s * n)
+            require((1 + b * s) - b * s == 1)
         for scalars in (range(1, p), (1, p - 1)):
             H = list(product(range(p), scalars))
             reps = list(range(1, (p - 1) // len(scalars) + 1))
             sets = [{a * i % p for a in scalars} for i in reps]
-            assert set.union(*sets) == set(range(1, p))
-            assert sum(map(len, sets)) == p - 1
+            require(set.union(*sets) == set(range(1, p)))
+            require(sum(map(len, sets)) == p - 1)
             for j in range(1, n):
                 for u, a in H:
                     # g y = y h^(ij) for y=(v,c), g=(u,a).
@@ -1301,8 +1304,8 @@ def solvable():
                     fixed = sum((u + a * x) % p == x for x in range(p))
                     # If the twist might be nontrivial its multiplier is zero.
                     affine_trace = (p if j % p else 0) * (fixed - 1)
-                    assert a == 1 or affine_trace == 0
-                    assert signed == affine_trace
+                    require(a == 1 or affine_trace == 0)
+                    require(signed == affine_trace)
         print(f'p={p}: all affine graph counts (full and binary scalar groups) OK')
 
     def mod_rank(cols, p):
@@ -1332,19 +1335,19 @@ def solvable():
         t = [{action9(i): 1} for i in range(64)]
         t.extend({64 + 64 * r + action9(i): a for r, a in col.items()}
                  for col in dual for i in range(64))
-        assert len(t) == 640
+        require(len(t) == 640)
         nil = reduction([add(v, e, -1) for v, e in zip(t, identity(len(t)))], 3)
         power = identity(len(t))
         ranks = [len(t)]
         for _ in range(9):
             power = reduction(multiply(nil, power), 3)
             ranks.append(mod_rank(power, 3))
-        assert ranks[-1] == 0
+        require(ranks[-1] == 0)
         ranks.append(0)
         jordan = {r: ranks[r-1] - 2 * ranks[r] + ranks[r+1] for r in range(1, 10)}
         jordan = {r: c for r, c in jordan.items() if c}
-        assert jordan == {1: 3, 7: 1, 9: 70}
-        assert jordan[9] >= 64 and len(t) - 9 * 64 == 64
+        require(jordan == {1: 3, 7: 1, 9: 70})
+        require(jordan[9] >= 64 and len(t) - 9 * 64 == 64)
         print('p=3: natural module at 3, Jordan blocks by length', jordan)
 
     group9()

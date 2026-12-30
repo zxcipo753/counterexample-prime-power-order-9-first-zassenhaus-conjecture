@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,12 +14,18 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For a prime p and an integer d ≥ 1, every normalized unit of exact order pᵈ in the integral group ring of every finite group is rationally conjugate to a group element if and only if d = 1. For every prime p we construct a unit of order p² with partial augmentations 2 and −1 on two distinct classes with a common pth power. The pth power of the unit is rationally conjugate to that common power. The order-four example lies in the integral group ring of SL₇(𝔽₃₇₃). For every odd prime p we give special linear and solvable examples of each order pᵈ with d ≥ 2. The solvable groups have Fitting height three, the least possible height. A variant with prime divisors exactly 2 and p admits arbitrarily negative partial augmentations at fixed unit order. A separate construction in SL₁₀(𝔽₁₀₀₉) realizes the three-class row 1, −1, 1 at order nine. The proof combines integral cyclic actions with matching reductions, estimates for free cyclic summands and a simultaneous change of regular basis. The first stage of the Lean 4 formalization proves Lemmas 5.1 and 6.1 and the prime-order implication of Theorem 1, with partial results for the composite-order constructions.",
+  "description": "For a prime p and an integer d ≥ 1, every normalized unit of exact order pᵈ in the integral group ring of every finite group is rationally conjugate to a group element if and only if d = 1. For every prime p we construct a unit of order p² with partial augmentations 2 and −1 on two distinct classes with a common pth power. The pth power of the unit is rationally conjugate to that common power. The order-four example lies in the integral group ring of SL₇(𝔽₃₇₃). For every odd prime p we give special linear and solvable examples of each order pᵈ with d ≥ 2. The solvable groups have Fitting height three, the least possible height. A variant with prime divisors exactly 2 and p admits arbitrarily negative partial augmentations at fixed unit order. A separate construction in SL₁₀(𝔽₁₀₀₉) realizes the three-class row 1, −1, 1 at order nine. The proof combines integral cyclic actions with matching reductions, estimates for free cyclic summands and a simultaneous change of regular basis. The companion Lean 4 archive proves all twelve numbered results. For Theorem 3 it uses an index field of characteristic two and a matching pair of rank p³ in each solvable family. These choices differ from the auxiliary parameters in the paper and give the same existence conclusions, including Fitting height three in both families and prime divisors exactly 2 and p in the second. The program verify.py independently checks finite examples and numerical tables.",
   "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25752312",
+      "scheme": "doi",
+      "relation": "isVersionOf",
+      "resource_type": "publication-preprint"
+    },
     {
       "identifier": "https://github.com/zxcipo753/counterexample-prime-power-order-9-first-zassenhaus-conjecture",
       "scheme": "url",
-      "relation": "isSupplementTo",
+      "relation": "isSupplementedBy",
       "resource_type": "software"
     }
   ],
