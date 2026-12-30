@@ -3,10 +3,11 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={Rational Conjugacy at Prime-Power Orders in Integral Group Rings},
+  pdftitle={Rational Conjugacy in Integral Group Rings at Each Finite Order},
   pdfauthor={Qian Peng and Peiwei Wu},
   pdfsubject={Rational conjugacy of torsion units in integral group rings},
   pdfkeywords={Zassenhaus conjecture, integral group rings, torsion units, partial augmentations}}
+\newtheorem*{mainresult}{Main Theorem}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}[section]
 \newtheorem{proposition}[lemma]{Proposition}
@@ -20,6 +21,7 @@
 \newcommand{\res}{\mathbb Z/9\mathbb Z}
 \newcommand{\topG}{\operatorname{top}_G}
 \DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
 \DeclareMathOperator{\diag}{diag}
 \DeclareMathOperator{\Hom}{Hom}
 \DeclareMathOperator{\rad}{rad}
@@ -32,7 +34,7 @@
 \numberwithin{equation}{section}
 \DeclareMathOperator{\PSL}{PSL}
 \DeclareMathOperator{\rank}{rank}
-\title{Rational Conjugacy at Prime-Power Orders\\in Integral Group Rings}
+\title{Rational Conjugacy in Integral Group Rings\\at Each Finite Order}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
 \date{December 29, 2026}
 
@@ -40,12 +42,28 @@
 \maketitle
 
 \begin{abstract}
-For a prime $p$ and $d\ge1$, every normalized unit of exact order $p^d$ in the integral group ring of every finite group is rationally conjugate to a group element if and only if $d=1$. For each $p$ we realize partial augmentations $2,-1$ on two classes of order $p^2$ with a common $p$th power. The order-four example lies in the integral group ring of $\SL_7(\F_{373})$. For odd $p$ we give both special linear and solvable examples. The latter have Fitting height three, the least possible height, and a variant with only two prime divisors admits arbitrarily negative partial augmentations at fixed unit order. The construction combines integral cyclic actions with prescribed reductions, estimates for the free summands on reduction modulo $p$, and a simultaneous change of regular basis. We include the prime-order argument and a smaller three-class example of order nine in $\SL_{10}(\F_{1009})$.
+Fix an integer $m>1$. Every normalized unit of order $m$ in the integral group ring of every finite group is rationally conjugate to a group element if and only if $m$ is prime. For composite $m$ the least Fitting height of a solvable counterexample is three for prime powers and two otherwise. At each composite order we construct units with any prescribed negative partial augmentation in all sufficiently large alternating groups. For every odd prime $p$ there is a unit of order $p^3$ with just one nonzero partial augmentation although its $p$th power has a negative one. At order $p^d$ the discrepancies from the partial augmentation power property can attain the divisibility bound independently at each intermediate power for odd $p$. The prime-square construction uses integral cyclic actions with matching reductions. For two distinct primes we fix one primary component at a time and work in its centralizer.
 \end{abstract}
 
-\section{The prime-power question}
+\section{The order of a torsion unit}
 
-Let $G$ be finite and let $V(\Z G)$ be the units of augmentation one. We call two elements of $\Q G$ rationally conjugate if a unit of $\Q G$ conjugates one to the other. The first Zassenhaus conjecture (ZC1) asked whether every torsion unit in $V(\Z G)$ is rationally conjugate to an element of $G$. Eisele and Margolis \cite[Theorem~A]{EM} disproved it with an example of order $7\cdot19$ in a metabelian group. Margolis and del R\'io \cite[\S6]{Survey} distinguish the prime-power question $(p\text{-ZC1})$ from its extension to arbitrary finite $p$-subgroups of $V(\Z G)$. We determine the answer at each exact prime-power order.
+Let $G$ be finite and write $V(\Z G)$ for the units of augmentation one. Two elements of $\Q G$ are rationally conjugate if a unit of $\Q G$ conjugates one to the other. The first Zassenhaus conjecture (ZC1) asked whether every torsion unit in $V(\Z G)$ is rationally conjugate to an element of $G$. Eisele and Margolis \cite[Theorems~A and~B]{EM} gave a metabelian counterexample of order $7\cdot19$ and examples for infinitely many pairs of primes. We ask what happens if the order is fixed in advance.
+
+\begin{mainresult}
+Let $m>1$. Rational conjugacy to a group element holds for every unit of exact order $m$ in $V(\Z G)$ for every finite group $G$ precisely when $m$ is prime. For composite $m$, the minimum Fitting height of a finite solvable group admitting a counterexample of order $m$ is
+\[
+ \begin{cases}
+ 3 &\text{if $m$ is a prime power},\\
+ 2 &\text{if $m$ has at least two distinct prime divisors}.
+ \end{cases}
+\]
+\end{mainresult}
+
+The two cases already differ at orders four and six. At order six, one can fix the involution and vary its commuting element of order three, then reverse the roles of the two primes at the other localization. At order four, fixing the square leaves another problem at the same prime. The extra freedom here comes from two different integral actions of a cyclic group that agree after reduction.
+
+\subsection{Prime powers}
+
+Margolis and del R\'io \cite[\S6]{Survey} distinguish the prime-power question $(p\text{-ZC1})$ from the corresponding question for arbitrary finite $p$-subgroups of $V(\Z G)$. The cyclic case has the following answer.
 
 \begin{theorem}\label{th:main}
 Fix a prime $p$ and an integer $d\ge1$. The assertion
@@ -69,7 +87,35 @@ Moreover $u^p$ is rationally conjugate to $a^p$. One can take $(N,q)=(7,373)$ fo
 For every odd prime $p$ the conclusions about $a,c,u$ in Theorem~\ref{th:rows} also hold for a finite solvable group of Fitting height three. For every $d\ge2$ and $b\ge1$, a solvable group of this height with prime divisors exactly $2,p$ admits a normalized integral unit of order $p^d$ with a partial augmentation $-b$.
 \end{theorem}
 
-The height is sharp. Every finite solvable group of Fitting height at most two is nilpotent-by-nilpotent. Dokuchaev and Juriaans \cite[Theorem~2.9]{DJ} prove rational conjugacy into the group for finite $p$-subgroups of normalized units in this class. Apply their theorem to the cyclic subgroup generated by the unit. The case of order four for finite solvable groups remains open. We make no minimality claim about group order, dimension or field size.
+\begin{theorem}\label{th:even}
+The conclusions about $a,c,u$ in Theorem~\ref{th:rows} hold at $p=2$ in a solvable group of order $2^{20}3^5$ and Fitting height three.
+\end{theorem}
+
+The height bound follows in one direction from Dokuchaev and Juriaans \cite[Theorem~2.9]{DJ}. Every finite solvable group of Fitting height at most two is nilpotent-by-nilpotent, and in this class every finite $p$-subgroup of $V(\Z G)$ is rationally conjugate into $G$. For the other line of the Main Theorem we use Weiss's theorem for nilpotent groups \cite{Weiss}, stated as \cite[Theorem~2.7]{Survey}. These lower bounds are the only uses of the two results.
+
+\subsection{Orders with two distinct prime divisors}
+
+\begin{theorem}\label{th:mixed}
+Let $m$ have at least two distinct prime divisors. Given integers $\alpha_1,\ldots,\alpha_k$ of sum one, there are a finite metabelian group $G$, pairwise nonconjugate elements $x_1,\ldots,x_k$ of order $m$ and a unit $u\in V(\Z G)$ of order $m$ such that
+\[
+ \row(u^j)=\sum_{i=1}^k\alpha_i[x_i^j]\qquad(j\in\Z).
+\]
+If $m=pq$ for distinct primes $p,q$, the $x_i^p$ are conjugate, as are the $x_i^q$.
+\end{theorem}
+
+The distinction from \cite[Corollary~7.3 and Remark~7.4]{EM} is the order of the quantifiers. There the size of the two primes depends on the prescribed coefficients and the number of classes. We keep both primes fixed, allowing either to be two. Increasing the degrees of the two fields in the construction of Eisele and Margolis makes additive characters nearly uniform on each of the relevant multiplicative cosets. This one estimate suffices both for the rational character and for the two local splittings.
+
+\begin{theorem}\label{th:fusion}
+Fix a composite integer $m$ and an integer $b\ge1$. For every sufficiently large $N$ there are elements $x,y$ of order $m$ and a unit $u\in V(\Z A_N)$ of order $m$ with
+\[
+ \row(u^j)=(1+b)[x^j]-b[y^j]\qquad(j\in\Z),
+\]
+where $x,y$ have different cycle types. The same conclusion, with distinct conjugacy classes, holds in $\SL_N(k)$ and $\PSL_N(k)$ over every finite field $k$, with the same threshold for $N$.
+
+More generally, fix a list of integers $\alpha_1,\ldots,\alpha_k$ of sum one. If $m$ is a power of two, assume exactly one $\alpha_i$ is odd. There is $N_0$ depending only on $m$ and the list such that for all $N\ge N_0$ each of these groups admits pairwise nonconjugate elements $x_1,\ldots,x_k$ and a normalized integral unit $u$, all of order $m$, with $\row(u^j)=\sum_i\alpha_i[x_i^j]$ for all $j\in\Z$.
+\end{theorem}
+
+Here $A_N$ is the alternating group. The construction separates two sets of classes by the number of fixed points in a single permutation action. It also answers two restrictions of a question of Hertweck about $\GL_N(k)$, as we explain in Section~\ref{sec:fusion}.
 
 \subsection{What the power map loses}
 
@@ -77,23 +123,50 @@ In the order-four example let $d(x)$ have diagonal entries $104^{x_i}$ in $\F_{3
 \[
  a=d(1,2,2,3,0,0,0),\qquad c=d(1,2,2,3,0,2,2).
 \]
-The multiplicity of $1$ drops from three to one, but squaring removes the last two sign changes. The negative entry in \eqref{eq:row} disappears as well. In every example the row of each power is obtained by summing over fibres of the power map, as in the partial augmentation power property of \cite{PAP}. The two graph subgroups $\langle(a,t)\rangle$ and $\langle(c,t)\rangle$ for $|t|=p^2$ share their subgroup of order $p$. This is exactly where the argument separating distinct order-$p$ subgroups in Appendix~\ref{app:prime} ceases to distinguish the two classes.
+The multiplicity of $1$ drops from three to one, but squaring removes the last two sign changes. The negative entry in \eqref{eq:row} disappears as well. In Theorems~\ref{th:rows}--\ref{th:fusion} each row is obtained by summing the initial entries over fibres of the power map. The two graph subgroups $\langle(a,t)\rangle$ and $\langle(c,t)\rangle$ for $|t|=p^2$ share their subgroup of order $p$. This is exactly where the argument separating distinct order-$p$ subgroups in Appendix~\ref{app:prime} ceases to distinguish the two classes.
 
-Cohn and Livingstone \cite[Corollary~4.1]{CL} showed that a prime-power order of a normalized torsion unit occurs in the group. Here the two classes already witness occurrence. The hard step is to realize their signed difference on a lattice that is regular over $\Z G$. Even a collision of squares can fail the simplest character test. In $D_8\times C_2$ take a rotation $r$ of order four and the generator $z$ of the last factor. The row $2[r]-[rz]$ would give value $3$ in the sign character of that factor, impossible for a torsion unit \cite[\S8]{Prime}.
+Cohn and Livingstone \cite[Theorem~4.1 and Corollary~4.1]{CL} showed that a prime-power order of a normalized torsion unit occurs in the group. Here the two classes already witness occurrence. The hard step is to realize their signed difference on a lattice that is regular over $\Z G$. Even a collision of squares can fail the simplest character test. In $D_8\times C_2$ take a rotation $r$ of order four and the generator $z$ of the last factor. The row $2[r]-[rz]$ would give value $3$ in the sign character of that factor, impossible for a torsion unit \cite[\S8]{Prime}.
+
+\subsection{Rows at intermediate powers}
+
+The rows specified above satisfy the partial augmentation power property of Margolis and del R\'io \cite[\S1]{PAP}. In general this would say that $\row(u^j)$ is the image of $\row(u)$ under $[x]\mapsto[x^j]$. For a unit of order $n$ it holds at $j=n/p$ for each prime $p\mid n$ by \cite[Proposition~3]{Prime}. We recall the argument at the end of Appendix~\ref{app:prime}. Together with \cite[Lemma~3.2]{PAP} this covers all powers at order $p^2$. The spectrum examples of \cite{Spectrum} already violate the power property at orders $231$ and $225$. At prime-power orders the first possible exponent is three.
+
+\begin{theorem}\label{th:layers}
+Let $p$ be an odd prime, $d\ge2$ and $b_0,\ldots,b_{d-2}$ arbitrary integers. There are a finite solvable group $G$ of Fitting height three, commuting elements $a,h\in G$ of orders $p^d,p$ respectively, and a unit $u\in V(\Z G)$ of order $p^d$ with the following properties. For $a_s=a^{p^s}$ and $c_s=a_s h$ one has
+\[
+ \begin{aligned}
+ \row(u^{p^s})&=(1+p^s b_s)[a_s]-p^s b_s[c_s],
+                        &&0\le s\le d-2,\\
+ \row(u^{p^{d-1}})&=[a_{d-1}].
+ \end{aligned}
+\]
+The classes of $a_s$ and $c_s$ are distinct for $0\le s\le d-2$.
+
+More generally, given any $k\ge1$ and integers $b_{s,i}$ for $0\le s\le d-2$, $1\le i\le k$, one can realize the rows
+\[
+ [a_s]+p^s\sum_{i=1}^k b_{s,i}\big([a_s]-[a_s h_i]\big)
+                  \qquad (0\le s\le d-2)
+\]
+with the same last row. Here $a,h_1,\ldots,h_k$ commute, each $h_i$ has order $p$, and the $k+1$ indicated classes are distinct at each $s$.
+\end{theorem}
+
+For example, at $d=3$ take $b_0=0$ and $b_1=1$. Then $\row(u)=[a]$, yet
+\[
+               \row(u^p)=(1+p)[a^p]-p[a^p h].
+\]
+Thus the power property fails, and even a single supported class for $u$ does not imply rational conjugacy. All supported elements still have the order of the corresponding power of $u$. More generally, in passing from $u^{p^{s-1}}$ to $u^{p^s}$ the discrepancy from powering the preceding row is $p^s b_s([a_s]-[c_s])$ for $1\le s\le d-2$. The factor $p^s$ is forced for every integral group ring by \eqref{eq:necklace} below. The theorem realizes all these multiples independently. In particular at every odd composite prime power the initial row may have any finite list of integer entries summing to one.
 
 \subsection{Methods and antecedents}
 
 We use the double action and the fixed idempotent of Eisele and Margolis \cite[Proposition~2.3 and Lemma~6.1]{EM}. Projective removal also occurs in our work on the spectrum problem \cite{Spectrum}, where the target orders include $231$, $225$ and $165$. Here the order occurs in the group and we must retain a negative entry on a particular class. The cyclic lattices underlying the odd-prime construction are classical \cite{HR,LMMR}. We match two lists of their reductions and couple them to an affine permutation action. At $2$ we instead couple three multiplicity spaces for $A_4$. The square alone cannot detect the required change in trace.
 
-The positive half of Theorem~\ref{th:main} is our prime-order theorem \cite[Theorem~1]{Prime}. Appendix~\ref{app:prime} gives the argument with the double-action convention used here. Hanxuan Li's periodic comparison, cyclic lifting and invariant-trace arguments \cite[Lemmas~2.1 and 3.1, Propositions~2.3 and 3.3]{Li} are precursors to this method. The additional separation of central diagonal subgroups extracts an individual class. No result from a recent unrefereed preprint is needed as a premise.
+Eisele and Margolis \cite[Theorem~1.2]{EMprime} proved the prime-order assertion when a Sylow $p$-subgroup has order $p$. The positive half of Theorem~\ref{th:main} is our prime-order theorem \cite[Theorem~1]{Prime}. Appendix~\ref{app:prime} gives the argument with the double-action convention used here. Hanxuan Li's periodic comparison, cyclic lifting and invariant-trace arguments \cite[Lemmas~2.1 and 3.1, Propositions~2.3 and 3.3]{Li} are precursors to this method. The additional separation of central diagonal subgroups extracts an individual class. No result from a recent unrefereed preprint is needed as a premise.
 
-In searches through December 29, 2026, we found no earlier independent integral order-four example, construction covering all odd prime squares, or solvable example at a composite prime power. The searches were incomplete, particularly for unindexed sources and code. The order-nine construction in Section~\ref{sec:nine} is retained as a worked example.
-
-Section~\ref{sec:framework} isolates the local tests. Sections~\ref{sec:sl}--\ref{sec:roots} treat special linear groups, and Sections~\ref{sec:sol}--\ref{sec:binary} treat solvable groups. Section~\ref{sec:global} constructs one integral regular lattice for all cases. Section~\ref{sec:recover} recovers the units and passes to higher powers. Appendix~\ref{app:finite} gives a finite construction in rational coordinates for the special linear examples.
+Section~\ref{sec:framework} gives the local criteria. Sections~\ref{sec:sl}--\ref{sec:roots} treat the special linear groups. Section~\ref{sec:nine} gives a three-class example of order nine in ten dimensions. Sections~\ref{sec:sol} and~\ref{sec:binary} treat solvable groups, including the order-four case. Sections~\ref{sec:global} and~\ref{sec:recover} construct one regular integral lattice and recover the units. Section~\ref{sec:mixed} proves Theorem~\ref{th:mixed} and completes the proof of the Main Theorem. Section~\ref{sec:fusion} proves Theorem~\ref{th:fusion}. Section~\ref{sec:pap} separates the powers by induction from cyclic subgroups. Appendix~\ref{app:finite} gives a finite specification of the special linear examples of Theorem~\ref{th:rows}.
 
 \section{Signed characters on the regular module}\label{sec:framework}
 
-For the constructions put $n=p^2$, $T=\langle t\rangle$ cyclic of order $n$, and $\Gamma=G\times T$. For a coefficient ring $R$ and $x^n=1$ in a finite group $J$, write $M_R^J(x)$ for $RJ$ with action $(s,t^j)y=syx^{-j}$. We omit $J$ when $J=G$. The stabilizer of $1$ is the graph $\langle(x,t)\rangle$. Counting fixed group basis elements gives
+Until Section~\ref{sec:mixed} put $n=p^2$, $T=\langle t\rangle$ cyclic of order $n$, and $\Gamma=G\times T$. For a coefficient ring $R$ and $x^n=1$ in a finite group $J$, write $M_R^J(x)$ for $RJ$ with action $(s,t^j)y=syx^{-j}$. We omit $J$ when $J=G$. The stabilizer of $1$ is the graph $\langle(x,t)\rangle$. Counting fixed group basis elements gives
 \[
  \chi_x^J(s,t^j)=|C_J(s)|\,\mathbf1_{s\sim_J x^j}.
 \]
@@ -162,12 +235,12 @@ For example, the augmentation ideal $I_T$ of $RT$ has trace $-1$ off the identit
 
 \subsection{Inducing a local correction}\label{sec:induce}
 
-Suppose $H\le G$ centralizes $a$, and $P$ is an $R[H\times T]$-lattice with $t$-operator $D_P$. Define
+Suppose $a\in G$ satisfies $a^n=1$, $H\le G$ centralizes $a$, and $P$ is an $R[H\times T]$-lattice with $t$-operator $D_P$. Define
 \[
  \mathcal I_a(P)=RG\otimes_{RH} P,\qquad
  t(g\otimes v)=ga^{-1}\otimes D_Pv.
 \]
-Centralization and $H$-linearity of $D_P$ respect the tensor relations. At $(s,t^j)$ each fixed coset $gH=sga^{-j}H$ contributes the trace on $P$ at $(g^{-1}sga^{-j},t^j)$. Multiplication of the tensor factors identifies $\mathcal I_a(M_R^H(x))$ with $M_R(ax)$. Thus trace identities on $H$ at nonidentity powers of $t$ pass to $G$ without any assumption on fusion of classes. Evaluation at $1\otimes P$ identifies $F_S(\mathcal I_a(P))$ with $\Hom_{kH}(\overline P,S)$, on which $tf=afD_P^{-1}$.
+Centralization and $H$-linearity of $D_P$ respect the tensor relations, and $a^n=D_P^n=1$ gives $t^n=1$. At $(s,t^j)$ each fixed coset $gH=sga^{-j}H$ contributes the trace on $P$ at $(g^{-1}sga^{-j},t^j)$. Multiplication of the tensor factors identifies $\mathcal I_a(M_R^H(x))$ with $M_R(ax)$. Thus trace identities on $H$ at nonidentity powers of $t$ pass to $G$ without any assumption on fusion of classes. Evaluation at $1\otimes P$ identifies $F_S(\mathcal I_a(P))$ with $\Hom_{kH}(\overline P,S)$, on which $tf=afD_P^{-1}$.
 
 \section{Two diagonal classes in special linear groups}\label{sec:sl}
 
@@ -185,7 +258,7 @@ The number $373$ is prime by trial division and $104^2\equiv-1\pmod {373}$. On t
 \paragraph{Odd squares.}
 Put $N=64p^5$ and let $q$ be the least prime congruent to $1$ modulo $n$ exceeding $(1+p^3)N(N-1)$.
 
-Such primes exist by an elementary argument. For any bound $L\ge p$ a prime divisor of $\Phi_{p^2}(L!)=\sum_{i=0}^{p-1}(L!)^{pi}$ exceeds $L$. The order of $L!$ modulo that prime divides $p^2$ and cannot divide $p$, since the sum would then be $p$ modulo the prime. Take the least positive $\zeta$ of order $n$. In $a=d(A)$ use $N/n$ copies of each residue, with first entries $1,0$ and last $p$ entries zero. Sort the remaining middle entries. The full list $A$ has sum zero modulo $n$ since $n$ is odd.
+Such primes exist by an elementary argument. For any integer bound $L\ge p$ a prime divisor of $\Phi_{p^2}(L!)=\sum_{i=0}^{p-1}(L!)^{pi}$ exceeds $L$. The order of $L!$ modulo that prime divides $p^2$ and cannot divide $p$, since the sum would then be $p$ modulo the prime. Take the least positive $\zeta$ of order $n$. In $a=d(A)$ use $N/n$ copies of each residue, with first entries $1,0$ and last $p$ entries zero. Sort the remaining middle entries. The full list $A$ has sum zero modulo $n$ since $n$ is odd.
 
 Index in increasing order the first $p-1$ of the final $p$ coordinates by $i\in\mathbb F_p^\times$. On them let $h$ have entries $\zeta^{pi}$, with all other entries 1. Its determinant is one. For $k\in\mathbb F_p^\times$ send basis vector $i$ to $k^{-1}i$, correcting the determinant by the sign of this permutation on the final coordinate. These operators form a complement $K$ acting by $h\mapsto h^k$. Thus $H=\langle h\rangle\rtimes K$ is the affine group of the line over $\mathbb F_p$. The multiplier on $X$ is $\zeta$.
 
@@ -238,6 +311,22 @@ For $n=4$ every weight has a unique representative of coordinate sum zero since 
 \]
 
 To reproduce the table, start all counts at zero. For each word $v\in\{0,1,2,3\}^7$ of sum divisible by four, sort $v$ to obtain $\mu$. Add $2$ to $W_{v\cdot A}(\mu)$ and subtract $1$ from $W_{v\cdot C}(\mu)$, reducing the subscripts modulo four. Each ordered word occurs once. The row sums total $4^6$, every entry is nonnegative and $21W_0\ge2L$ in each row.
+
+There is also a short check of the inequalities without enumeration. Let $c_i$ count entries $i$ and put $o=c_1+c_3$, $e=7-o$. Translate all entries by one if necessary so $o\le3$. Put
+\[
+ E=\big((c_0-c_2)^2-e\big)/2,\qquad
+ O=\big((c_1-c_3)^2-o\big)/2.
+\]
+Place the exponents $1,3$ randomly on an ordered pair. At frequency one, opposite parities cancel under reversal. The unordered pairs of equal parity contribute signs with sums $E,O$, respectively. Among the other five positions choose two for exponent $2$ in $A$ or four in $C$. If $t$ of the five are odd the signed mean of the remaining factor is
+\[
+ U_t=\frac{(5-2t)^2-5}{10}-(-1)^t\frac{5-2t}{5}.
+\]
+Indeed the first term is twice the average product of two signs and the second is the average product of four. Put $H=U_oE+U_{o-2}O$, omitting terms for impossible pairs. The signed means at frequencies one and three are $H/21$, and at two the mean is $1-2eo/21$. Inversion gives
+\[
+ \frac{42}{L}(W_0,W_1,W_2,W_3)
+      =(21-eo+H,eo,21-eo-H,eo).
+\]
+For $o=0,1,2,3$ the ranges of $H$ lie respectively in $[-3,21]$, $[-3,15]$, $[-7,11/5]$, $[-23/5,21/5]$, by taking the smallest and largest possible absolute differences in $E,O$. This gives both bounds.
 
 \subsection{A permutation estimate for odd primes}
 
@@ -309,7 +398,7 @@ The literal extension of the small order-nine pair would compare $B(E,p-2)\oplus
                    \bigoplus_{j=1}^{p-1} B(yE,j).
  \end{aligned}
 \end{equation}
-The short lengths in the last sums are $0,\ldots,p-2$ and $1,\ldots,p-1$ respectively. The extra $[E]$ on the first side supplies length $p-1$. Both have rank $p^3$. The first character is $p$ regular characters of $T$. The second minus the first is $(p-1)\mathbf1-[E]$ since $[yE]$ has character $\mathbf1+[E]$.
+The short lengths in the last sums are $0,\ldots,p-2$ and $1,\ldots,p-1$ respectively. The extra $[E]$ on the first side supplies length $p-1$. Both have rank $p^3$. The first character is $p$ times the regular character of $T$. The second minus the first is $(p-1)\mathbf1-[E]$ since $[yE]$ has character $\mathbf1+[E]$.
 
 One can shorten both lists. Take
 \begin{equation}\label{eq:short}
@@ -404,7 +493,7 @@ On each cyclic quotient use the power basis in $y$. Take
 \]
 The eigenvalues in $L_-$ are $-1,\mathrm i,-\mathrm i$. Each $U_i$ has trace one at $t,t^2,t^3$. The choice of $Z$ supplies the missing traces $3,1,3$ to $L_-\oplus\epsilon$, whose three traces are $-2,0,-2$.
 
-The main part of $Y$ uses a rank-four lattice $D$ with generators $v,\widetilde w$ and relations $Fv=y\widetilde w,\ y(y+2)\widetilde w=0$. This is $B(y(y+2),1)$ from the polynomial construction at $2$, namely $M_{9,1}$ in \cite{LMMR}. Here $L_-$ is $M_5$. Its characteristic-zero character is regular for $T$. Put $z=\widetilde w-yv$. Since $y^2v=y\widetilde w-2yv-2v$, replacing $\widetilde w,y\widetilde w$ by $y^2v,z$ is unimodular. In the basis $v,yv,y^2v,z$ one has
+The main part of $Y$ uses a rank-four lattice $D$ with generators $v,\widetilde w$ and relations $Fv=y\widetilde w,\ y(y+2)\widetilde w=0$. This is $B(y(y+2),1)$ from the polynomial construction at $2$, namely $M_{9,1}$ in \cite{LMMR}. Here $L_-$ is $M_5$. The characteristic-zero character of $D$ is regular for $T$. Put $z=\widetilde w-yv$. Since $y^2v=y\widetilde w-2yv-2v$, replacing $\widetilde w,y\widetilde w$ by $y^2v,z$ is unimodular. In the basis $v,yv,y^2v,z$ one has
 \begin{equation}\label{eq:p7}
  y^3v=-4v-6yv-4y^2v,\qquad yz=2v+2yv.
 \end{equation}
@@ -480,6 +569,40 @@ For the trivial simple $eS=0$ and $d_S(B_1)=1$. For any other simple, let $X$ ac
 The last coefficient is $9\cdot41/374=369/374$ at $2$ and is less than one for odd $p$ by the choice of $q$. Proposition~\ref{prop:remove} completes the local construction.
 
 On $H$ alone, choose a nontrivial complement character selected by $e$ and inflate it to $H$. For the corresponding simple, the multiplicity space of $P$ carries $U_1$ at $2$ and $\mathbf1\oplus U$ at odd $p$, up to inverse duality. At odd $p$ the translates $h^i e$ have the same image, so summing the columns of each affine block in \eqref{eq:affine} recovers the matrix $U$ before reduction. All their blocks are short. On a full orbit, the extra cycle of $n$ slots makes the tensor action free. This explains the need for a source of long orbits outside $H$.
+
+\subsection{Smaller fields and a quadratic dimension bound}\label{sec:smaller}
+
+The preceding choices give especially simple uniform counts. We record two refinements. The first reduces the size of the field independently of the dimension. The second reduces the odd-prime dimension to $20p^2+p$.
+
+In Lemma~\ref{lem:root} one can replace the fraction by $4/q$. In fact enlarge $X_{12}$ first to the whole first row of root groups. The loss is at most
+\[
+   \frac{q^{N-2}-1}{q^{N-1}-1}\dim S<\frac{\dim S}{q},
+\]
+since $\SL_{N-1}(\F_q)$ is transitive on nonzero characters of that row. Adjoin $X_{23}$ using $X_{13}$ as parent, then $X_{21}$ using $X_{23}$. Each step costs at most $\dim S/(q+1)$. Enlarge $X_{21}$ to the first column at a further cost less than $\dim S/q$. The row and column generate $G$, since commutators give all the other roots. Thus $q>4(1+D)$ suffices when the required roots of unity exist. For instance, the order-four construction works over $\F_{37}$ with $\zeta=6$. The three-class calculation in Section~\ref{sec:nine} works over $\F_{73}$ with any primitive ninth root. The weight calculations use only the exponent lists.
+
+For odd $p$ let $N=20p^2+p$. Start with twenty copies of every residue modulo $n=p^2$ and append $p$ zeros for $A$. For $C$ replace the appended entries by $0,p,\ldots,(p-1)p$. Order the positions as in Section~\ref{sec:sl}, so the last $p$ positions still carry the affine action. Both lists have sum zero modulo $n$. Use the short pair of Section~\ref{sec:cyclic}, so any prime $q\equiv1\bmod n$ with $q>4(1+(p-2)n)$ suffices. We prove the weight test including strict positivity at zero.
+
+Let $x$ be a uniform permutation of either list. The sum of any nontrivial additive character over the list has absolute value at most $p$. For frequency $k\ne0\bmod n$, let $r$ be the number of entries of $k\mu$ outside a most frequent value. Subtract that value, which does not change the phase. If $r=1$, its mean has modulus at most $p/N$. We claim that for $r\ge2$
+\[
+       \left|\mathbb E\exp(2\pi\mathrm i k\mu\cdot x/n)\right|\le 1/(4p^2).
+\]
+For $2\le r\le6p$, expose the values at all but two of the exceptional positions. Among the $M=N-r+2$ remaining labelled entries the character sums for either of the last two positions have modulus at most $7p$. Their product counts ordered pairs with replacement. Subtracting the diagonal costs at most $M$, so the conditional bound is
+\[
+ \frac{49p^2+M}{M(M-1)}\le\frac{70p^2}{(18p^2)^2}<\frac1{4p^2}.
+\]
+
+For $r>6p$ choose $6p$ disjoint pairs of positions with unequal values of $k\mu$. Indeed, when no value occurs more than $\lfloor N/2\rfloor$ times, discard one position if necessary, sort the values and pair positions $\lfloor N/2\rfloor$ apart. If the largest multiplicity exceeds half the list one may instead pair each minority position with a majority position. Average independently over exchanging the two entries in each pair. For a pair of difference $d\ne0$ with sampled values $u,v$, the modulus of its factor is
+\[
+        \left|(1+\exp(2\pi\mathrm i d(u-v)/n))/2\right|.
+\]
+Conditional on previous pairs and on $u$, the mean square is at most
+$\tfrac12(1+13p/(N-12p))\le 2/3$, by deleting the exposed entries from the character sum. Successive conditioning and Cauchy--Schwarz bound the mean of the product by $(2/3)^{3p}\le1/(4p^2)$. The last inequality holds at three and the product $p^2(2/3)^{3p}$ decreases thereafter.
+
+If $\mu$ is nonconstant modulo $p$ and all but one entry coincide modulo $n$, the signed counts are just the single-coordinate counts up to a permutation of residues, and each is positive. Otherwise, for $\mu$ nonconstant modulo $p$ every primitive frequency has $r\ge2$ and the other nonzero frequencies have $r\ge1$. Inversion bounds every signed fraction below by
+\[
+ \frac1n\left(1-3\left(\frac{n-1}{4p^2}+\frac{p-1}{20p}\right)\right)>0.
+\]
+Here the error at any nonzero multiple of $p$ is bounded by $1/(4p^2)+1/(20p)$. If $\mu$ is constant modulo $p$, the distributions agree. After subtraction of a constant, write $\mu=p\nu$. Either the value is always zero or inversion modulo $p$ gives positive mass there, since the sum of the $p-1$ error bounds $1/(4p^2)+1/(20p)$ is less than one. This proves the refinement.
 
 \section{A worked example of order nine in ten dimensions}\label{sec:nine}
 
@@ -639,7 +762,7 @@ Proposition~\ref{prop:remove} supplies $L_3$. Proposition~\ref{prop:weights} sup
 
 \section{Solvable groups of Fitting height three}\label{sec:sol}
 
-In the special linear groups the root subgroups supply long orbits on multiplicity spaces. To do this in a solvable group we use translations and diagonal operators whose commutators are scalars. Their pairing controls two different proportions of exceptional weights. At $p=3$ the construction takes place on $64$ coordinates over $\F_3$. An element of order nine fixes the index zero and moves the others in seven cycles. Adding the fixed basis vector gives an affine transformation that no change of origin can undo.
+In the special linear groups the root subgroups supply long orbits on multiplicity spaces. To do this in a solvable group we use translations and diagonal operators whose commutators are scalars. Their pairing controls two different proportions of exceptional weights. We start with odd primes. At $p=3$ the construction takes place on $64$ coordinates over $\F_3$. An element of order nine fixes the index zero and moves the others in seven cycles. Adding the fixed basis vector gives an affine transformation that no change of origin can undo.
 
 \subsection{The group}
 
@@ -675,7 +798,7 @@ The successive derived subgroups are $V\rtimes K,V\rtimes C,V,1$, since $[C,V]=V
 
 \subsection{The exceptional weights away from the order}\label{sec:solweights}
 
-Let $S$ be simple of dimension $d$ over an algebraically closed field of characteristic zero or different from $p$. Suppose first that $V$ acts nontrivially. Its weight spaces exist by coprimality, and the trivial weight is absent by normality and simplicity. Identify the weights with linear functionals on $V$ via a primitive $p$th root. For a nonzero weight $\lambda$, its stabilizer $K_\lambda$ meets $C$ trivially since nonidentity scalars move $\lambda$. Its image in $K/C$ is isotropic, as commutators belong to $C\cap K_\lambda$. A subgroup of order $l$ has annihilator of order $M^2/l$ by perfect duality. Hence $|K_\lambda|\le M$.
+Let $S$ be simple of dimension $d$ over an algebraically closed field of characteristic zero or different from $p$. Suppose first that $V$ acts nontrivially. Its weight spaces exist by coprimality, and the trivial weight is absent by normality and simplicity. Identify the weights with linear functionals on $V$ via a primitive $p$th root. For a nonzero weight $\lambda$, its stabilizer $K_\lambda$ meets $C$ trivially since nonidentity scalars move $\lambda$. Its image in $K/C$ is isotropic, as commutators belong to $C\cap K_\lambda$. For a subgroup of order $l$, compose the pairing with a faithful character of $C$. Its annihilator then corresponds to the characters of the quotient and has order $M^2/l$. Hence $|K_\lambda|\le M$.
 
 In each $K$-orbit the fraction fixed by $a^p$ is at most $1/M$. If there is a fixed weight, choose it as $\lambda$. Then $k\lambda$ is fixed precisely if $k^{-1}a^pka^{-p}\in K_\lambda$. Modulo $C$ the map on the left is an automorphism by the invertibility of $A^p-1$ and its dual counterpart. At most $|K_\lambda|$ cosets of $C$ qualify, giving at most $m_C M$ elements out of $m_C M^2$. The fibres of $k\mapsto k\lambda$ have equal size. Weight multiplicities are constant on the orbit even in characteristics dividing $|K|$.
 
@@ -762,9 +885,41 @@ The trace in Section~\ref{sec:affine} at $p\nmid j$ is still $p(p-1),-p,0$ on th
 \]
 Both sides vanish if $p\mid j$. Use $M_R(a)\oplus Y^b$ and remove $C_1^b$. The central sign is faithful, so for $eS=S$ the total short dimension is at most $(1+bD)d/M<d$. For $eS=0$ no blocks need be removed. Proposition~\ref{prop:remove} with $bD$ in place of $D$ gives the local lattice. In the full scalar group one can similarly use $\rho$ copies over $\Z/m\Z$ and $M=m^{\rho N_0}>1+bD$ to obtain the two-class row $(1+b)[a]-b[c]$, since $D\ge n$.
 
+\subsection{Order four in a solvable group}\label{sec:even}
+
+To use the lattice of Section~\ref{sec:four}, we need a copy of $A_4$ centralizing an element of order four. The additive group of $\F_4$ supplies the Klein four group, and its three nonzero scalars act transitively on the three involutions. This interchanges the roles of the characteristics in the preceding construction.
+
+Take $L=\F_3^2$, $M=9$ and $A(i,j)=(-j,i)$. Thus $A^2=-1$ and every nonzero index has orbit length four, also on the dual. Let $\xi$ generate $\F_4^\times$. Use the space $V=\bigoplus_{i\in L}\F_4 v_i$ and the operators
+\[
+ X_xv_i=v_{i+x},\qquad Z_fv_i=\xi^{f(i)}v_i,\qquad av_i=v_{Ai}
+ \quad (x\in L,\ f\in L^*).
+\]
+As before put $K=\{\xi^z X_xZ_f\}$, $C=\langle\xi I\rangle$ and
+\[
+ G=V\rtimes(K\rtimes\langle a\rangle),\qquad
+ H=(\F_4 v_0)\rtimes C,\qquad h=v_0,\qquad c=ha.
+\]
+We write $V$ multiplicatively inside $G$. The multiplication formula in Section~\ref{sec:sol} gives a central extension of $L\oplus L^*$ by $C$ with perfect commutator pairing. Thus $|K|=3^5$ and $|G|=4^9\cdot3^5\cdot4$. The exhibited series gives height at most three. In fact $F(G)=V$. Faithfulness excludes a nontrivial normal odd-order subgroup, since it would centralize $V$. In $G/V$ a normal $2$-subgroup centralizes $K$ and hence acts trivially on $K/C$. The action of $\langle a\rangle$ on $K/C$ is faithful, so such a subgroup lies in $K$ and is trivial. This proves the assertion about $F(G)$, and $G/V$ is not nilpotent since $a$ moves translations.
+
+The element $a$ centralizes $H\simeq A_4$. We have $a^2=c^2\ne1$, and the zero coordinate of $(1-a)v$ again shows that $a,c$ are not conjugate. We verify the local tests for $2\chi_a-\chi_c$.
+
+In characteristic different from two, a simple module of dimension $d$ on which $V$ acts nontrivially has only nontrivial $V$-weights. These are additive characters of $V$. No nonidentity scalar fixes one, since multiplication by $\xi^z-1$ is then surjective. Thus the stabilizer in $K$ injects into an isotropic subgroup of $K/C$ and has order at most nine. As $A^2-1$ is invertible, the count of Section~\ref{sec:solweights} bounds the dimension $d_0$ on weights fixed by $a^2$ by $d/9$. For each fourth root the signed multiplicity is at least
+\[
+               (d-d_0)/4-d_0\ge d/9.
+\]
+If $V$ acts trivially then $c$ acts as $a$. Over $\C$ a nontrivial action of $K$ again supplies an $a$-fixed vector from an orbit of length four on the weights of the translations or the modulations. If both act trivially the simple is linear.
+
+At two identify the three-cycle of Section~\ref{sec:four} with $\xi I$, choosing the isomorphism on the Klein group to carry its distinguished involution to $h$. Take $B_1=\mathcal I_a(P_4)$ and $e=1-(1+\xi I+(\xi I)^2)/3$ in $RH$, with the three summands interpreted as group elements. Equations \eqref{eq:four} and \eqref{eq:excess} give the required traces and restriction with $D=8$. On a simple module $S$ in characteristic two, $V$ acts trivially and $C$ acts by a single character. If this character is trivial, $eS=0$ and the short dimension is at most $\dim S$.
+
+Otherwise the character is faithful. Modulations permute the nine weights of $X=\{X_x:x\in L\}$ transitively, so $\dim S^X=(\dim S)/9$. The $H$-action on $S$ factors through $C$, which commutes with $X$. Hence $X$ acts by postcomposition on $\Hom_{kH}(\overline P_4,S)$ and its fixed subspace is obtained by replacing $S$ by $S^X$. As $P_4|_H\simeq RH\oplus(RHe)^8$, the only possible short blocks have total dimension at most
+\[
+          \dim S^X+8\dim e(S^X)=9\dim S^X=\dim S.
+\]
+Indeed $t$ permutes the other weights in cycles of length four. Equality in the bound is allowed by Proposition~\ref{prop:remove}. This is why nine indices suffice.
+
 \section{One integral regular lattice}\label{sec:global}
 
-The modules constructed so far are regular on $G$ locally. Intersecting local lattices could leave a locally free ideal of unknown class. We instead change their regular generators so that a single rational basis works everywhere. The strict multiplicity condition from Section~\ref{sec:framework} will allow this even when some linear characters have no fixed vector.
+The argument of this section works for any cyclic order $n$. Its inputs are a rational double action regular on $G$, a local lattice regular on $G$ at each prime with the same character, and the occurrence of every nonlinear complex simple in the $T$-fixed space. Intersecting local lattices could leave a locally free ideal of unknown class. We instead change their regular generators so that a single rational basis works everywhere. The strict multiplicity condition from Section~\ref{sec:framework} will allow this even when some linear characters have no fixed vector.
 
 Identify $U|_G$ with $\A=\Q G$. The action of $t$ is right multiplication by $v\in\A$ with $v^n=1$. Put $\A_\ell=\Q_\ell G$ and $\Lambda_\ell=\Z_\ell G$, completing the local lattices where necessary. The rational span of $L_\ell$ over $\Q_\ell$ is isomorphic to $\Q_\ell\otimes_\Q U$ over $\Q_\ell\Gamma$ by equality of characters and scalar descent as in Section~\ref{sec:framework}. In these coordinates $L_\ell=\Lambda_\ell q_\ell$ for some $q_\ell\in\A_\ell^\times$, since a regular generator gives an isomorphism by right multiplication. Stability is equivalent to
 \begin{equation}\label{eq:local}
@@ -859,20 +1014,182 @@ Appendix~\ref{app:prime} proves the assertion at $d=1$. Theorem~\ref{th:rows} an
 The induced group ring map is injective, so the unit order is unchanged. The two supported classes acquire the same two additional eigenvalues, leaving their distinct eigenvalue multisets distinct. Consequently the negative partial augmentation survives in the larger group.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{th:sol}]
-Sections~\ref{sec:sol} and~\ref{sec:binary} supply the local tests used in Section~\ref{sec:global}. Applying \eqref{eq:recovery} gives \eqref{eq:row} in the first case and
+\begin{proof}[Proof of Theorems~\ref{th:sol} and~\ref{th:even}]
+Sections~\ref{sec:sol} and~\ref{sec:binary} supply the local tests used in Section~\ref{sec:global}. Applying \eqref{eq:recovery} gives \eqref{eq:row} in the two-class cases (including Section~\ref{sec:even}) and
 \[
        \row(u^j)=(1+bs)[a^j]-b\sum_{i=1}^s[c_i^j]
 \]
-in the second. In both cases the common $p$th power is $a^p\ne1$, so the same restriction argument gives exact order $p^2$ and rational conjugacy of $u^p$ to $a^p$. The negative classes in the binary case are distinct by Section~\ref{sec:binary}. Taking the direct product with $\langle z\rangle$ preserves the coefficients, the prime divisors and Fitting height three. The height is at most three by the product series and at least three by projection.
+in the odd-prime sign construction. In each case the common $p$th power is $a^p\ne1$, so the same restriction argument gives exact order $p^2$ and rational conjugacy of $u^p$ to $a^p$. The negative classes in the binary case are distinct by Section~\ref{sec:binary}. Taking the direct product with $\langle z\rangle$ preserves the coefficients, the prime divisors and Fitting height three. In the case $p=2$, taking $r+1$ direct factors of the order-four example with the product of the units gives an entry $-2^r$ on the class with one $c$ and $r$ copies of $a$. Append the cyclic factor afterwards for $d>2$. Thus the negative entries are unbounded at each fixed composite prime power even among groups of height three with just two prime divisors. In these products the height is at most three by the product series and at least three by projection.
 \end{proof}
 
-\paragraph{Alternating groups.}
-For the two-class solvable construction, let $G$ act on the cosets of $\langle a\rangle$. Then $a$ has a fixed point and $c$ has none, since projection to $\langle a\rangle$ would force a conjugate of $c$ in that subgroup to equal $a$. Add the regular action for faithfulness and duplicate the resulting set to make the permutations even. The fixed point counts still differ, so the negative entry survives in the alternating group. For higher powers use $\langle az\rangle$ in $G_d$. A conjugate of $cz$ equal to $(az)^j$ would force $j\equiv1\pmod{p^d}$ by the second coordinate, again impossible.
+\section{Two distinct primes}\label{sec:mixed}
+
+We prove Theorem~\ref{th:mixed}. Fix distinct primes $p,q$ and first take $n=pq$. We will realize the same signed character at $p$ and at $q$ by choosing different representatives of its classes. At $p$, all representatives have the same $p$-part $x$. In $C_G(x)$ it suffices to realize a signed action of order $q$, where the graph modules are projective at $p$. At $q$ we use the other coordinate. This is the reason for allowing the degree of each auxiliary field to grow independently.
+
+\subsection{The classes and their weights}
+
+Write $B=\sum_i|\alpha_i|$ and choose an integer $h\ge\max\{2,k\}$ coprime to $pq$. For $r=p,q$ choose a finite field $E_r$ of size $Q_r$, a power of $r$, with $h\mid Q_r-1$ and
+\begin{equation}\label{eq:cosetsize}
+       (r-1)\frac{h\sqrt{Q_r}}{Q_r-1}<\delta,\qquad
+                 \delta=\frac{1}{4B}.
+\end{equation}
+Arbitrarily large multiples of the order of $r$ modulo $h$ suffice as extension degrees. Choose epimorphisms $\lambda_r:E_r^\times\to C_h$ with kernels $D_r$. Let
+\[
+ N=E_p^+\times E_q^+,\quad
+ A=\{(s,t)\in E_p^\times\times E_q^\times:
+                       \lambda_p(s)\lambda_q(t)=1\},\quad
+ G=N\rtimes A .
+\]
+The action is coordinatewise multiplication. Thus $G$ is metabelian. On pairs with both coordinates nonzero, the product of the two $\lambda$-values is a complete invariant of conjugacy in $G$. Indeed the coordinate ratios of two such pairs lie in $A$ precisely when the products agree. Choose $x_1,\ldots,x_k$ in distinct such classes. Each has order $pq$, and projection of $A$ onto either scalar group is onto. In particular all $p$th powers are conjugate, as are all $q$th powers.
+
+For a nontrivial additive character $\psi$ of $E_r$ and a multiplicative coset $D$ of $D_r$, the fraction of $z\in D$ with $\psi(z)$ equal to a prescribed $r$th root of unity lies in
+\begin{equation}\label{eq:flat}
+                    [(1-\delta)/r,(1+\delta)/r].
+\end{equation}
+To see this, use complex roots to count the values. Put $S(a)=\sum_{z\in D}\psi(az)$. Orthogonality gives $\sum_{a\in E_r}|S(a)|^2=Q_r|D|$. For $a\ne0$ the sum is constant on $aD_r$, so $|S(a)|\le\sqrt{Q_r}$. Inverting on the group of $r$th roots now gives \eqref{eq:flat} by \eqref{eq:cosetsize}. The count is unchanged if the roots are identified with those in an algebraically closed field of characteristic different from $r$.
+
+Over an algebraically closed field of characteristic zero or prime to $pq$, restrict any representation to $N$ and group its weights by $A$-orbits. The multiplicity of a weight is constant on its orbit. For a fixed weight $(\psi_p,\psi_q)$, evaluating it at a uniformly chosen conjugate of $x_i$ gives the distribution on that orbit. Condition on the two scalar cosets in the conjugate. Within them the coordinates are independent and uniform, since the relation defining $A$ is a relation on cosets alone.
+
+Let $d$ be the product of those $r$ for which $\psi_r$ is nontrivial, with empty product one. Each $d$th root is the product of a unique tuple of roots for these primes. Its probability at $x_i$ therefore differs from $1/d$ by at most $(2\delta+\delta^2)/d$, and all other eigenvalues have probability zero. This estimate survives averaging over cosets. The signed probability at each $d$th root is at least
+\[
+           \frac{1-B(2\delta+\delta^2)}{d}>0 .
+\]
+This proves the multiplicity inequalities and strictness at $1$. For rational realization and primes away from the order, Section~\ref{sec:framework} requires only the indicated multiplicity inequalities and invertibility of $n$ in the coefficient ring. It gives a rational module and the lattices at all primes outside $\{p,q\}$ for $\Theta=\sum_i\alpha_i\chi_{x_i}$.
+
+\subsection{Fixing one coordinate locally}
+
+Work at $p$ over $R=\Z_p$. Conjugate the representatives separately so that they all have first coordinate $1\in E_p$. In multiplicative group notation write them as $x y_i$, where $x=(1,0)$ and $y_i=(0,z_i)$ in additive coordinates. Then
+\[
+             J=C_G(x)=N\rtimes(\{1\}\times D_q).
+\]
+Let $T=\langle t\rangle=T_p\times T_q$ and write $t=t_p t_q$ for its primary decomposition. Over $\overline{\F}_p$, restrict a simple $J$-module to the additive group of $E_q$. Weight multiplicities are constant on $D_q$-orbits. On the trivial weight the signed sum for $y_i$ has mass one at $1$. On each nontrivial orbit the signed fraction at each $q$th root is at least $(1-B\delta)/q$ by \eqref{eq:flat}. No semisimplicity of the scalar group is needed.
+
+Apply Lemma~\ref{lem:tops} to the graph modules for $J\times T_q$ with $t_q$ acting by right multiplication by $y_i^{-1}$. They are projective because their stabilizers have order $q$. The negative sum splits off the positive sum, leaving a lattice regular on $J$ by cancellation. On every summand let $t_p$ act by left multiplication by $x^{-1}$. Since $x$ is central in $J$, this commutes with $J\times T_q$, preserves the splitting, and equals right multiplication by $x^{-1}$ on each original graph module. The complement now has character $\sum_i\alpha_i\chi^J_{xy_i}$ for $J\times T$.
+
+Induce to $G\times T$. The restriction to $G$ is regular, and induction of each graph module is the graph module in $G$ by transitivity of induction from $\langle(xy_i,t)\rangle$. This gives exactly $\Theta$. At $q$ fix the second coordinate instead, using $D_p$ and \eqref{eq:flat} for $r=p$. The local representatives can differ because the rational character depends only on their $G$-classes.
+
+Proposition~\ref{prop:integral} and \eqref{eq:recovery}, which use no restriction on the prime divisors of $n$, give the required unit and all its rows. The unit has $pq$th power one. Its $p$th and $q$th powers have rows supported on single classes of orders $q$ and $p$, respectively, so its order is $pq$. For general $m$ divisible by $pq$ take the direct product with a cyclic group of order $m$ and multiply the unit and each label by its generator. Projection to the cyclic factor gives exact order $m$. This proves Theorem~\ref{th:mixed}.
+
+\begin{proof}[Proof of the Main Theorem]
+The prime-order assertion is proved in Appendix~\ref{app:prime}. For each composite prime power use Theorems~\ref{th:sol} and~\ref{th:even} and the direct product of Section~\ref{sec:recover}. For every other composite order use Theorem~\ref{th:mixed} with coefficients $2,-1$. A negative partial augmentation excludes rational conjugacy. The lower bounds in Section~1 give the asserted minima. This argument does not require either finite weight table.
+\end{proof}
+
+\section{Prescribing a negative entry in simple groups}\label{sec:fusion}
+
+\begin{proof}[Proof of Theorem~\ref{th:fusion}]
+First consider two coefficients. Choose $n$ dividing $m$ of the form $p^2$ or $pq$ with distinct primes $p,q$. By Theorem~\ref{th:sol}, \ref{th:even} or~\ref{th:mixed} there is a group $G$ with a unit $v$ of order $n$ and row $2[a^j]-[c^j]$ at every power $j$. The labels $a,c$ have order $n$, are not conjugate, and their $j$th powers are conjugate whenever $(j,n)>1$.
+
+For an odd integer $r$ take $P=G^r\times\langle z\rangle$, where $z$ has order $m$. Multiply the $r$ copies of $v$ in the different factors and then multiply by $z$, obtaining $w$. Projection to the last factor gives exact order $m$. For a word $\sigma\in\{a,c\}^r$ put $s_\sigma=(\sigma,z)$ and let $j(\sigma)$ count its letters $a$. Since classes in a direct product are products of classes,
+\[
+ \row(w^i)=\sum_\sigma -(-2)^{j(\sigma)}[s_\sigma^i]\qquad(i\in\Z).
+\]
+We want a set $\mathcal B$ of words of total coefficient $-b$. Write $b=\sum_{j\ge0}d_j(-2)^j$ with $d_j\in\{0,1\}$. Successively subtract the parity digit and divide by $-2$. The absolute value decreases above one, and $-1$ goes to $1$ and then to zero. Take $r$ odd larger than the last index used and select one word with $j$ letters $a$ for each $d_j=1$. The remaining words have total coefficient $1+b$.
+
+We now arrange that the words in $\mathcal B$ give exactly one cycle type and the remaining words give a second type. For each $\tau\in\mathcal B$ let $P$ act on $P/\langle s_\tau\rangle$. If $(i,n)=1$, a conjugate of $s_\sigma^i$ in this cyclic subgroup must equal $s_\tau^i$ by projection to $\langle z\rangle$. This happens precisely for $\sigma=\tau$, since raising to $i$ is invertible on the labels of order $n$. For $\sigma=\tau$ the number of fixed points is
+\[
+ |C_P(s_\sigma^i)|/m=|C_P(s_\sigma)|/m,
+\]
+independent of $i$ in this range. If $(i,n)>1$, all $s_\sigma^i$ are conjugate in $P$.
+
+Use enough copies of each selected coset action to make its positive fixed point count the same, taking a common multiple. Add the regular action for faithfulness, duplicate the resulting set for evenness, and add at least two fixed points. The number of fixed points of each power is now constant within each of the two sets of words. At powers coprime to $n$ the selected set has strictly more fixed points, and at all other powers the counts agree. The fixed point counts of all powers determine cycle type, since the count at $i$ is the sum of the lengths of the cycles whose lengths divide $i$. Conjugacy in the symmetric group gives conjugacy in the alternating group here, since a transposition of two fixed points corrects parity. Adding further fixed points allows every larger degree.
+
+Let $y$ represent the selected type and $x$ the other. Under a group embedding partial augmentations add over classes with the same image class, and conjugate elements have conjugate powers. This proves the asserted rows in $A_N$. Moreover $y$ has strictly more cycles than $x$, by averaging fixed point counts over the $m$ powers. The dimension of the fixed space of a permutation matrix over any field is the number of cycles. Thus the even permutation matrices remain distinct up to conjugacy in $\SL_N(k)$. They are distinct even modulo scalars up to conjugacy. Indeed the dimension for any one eigenvalue of $x$ is at most its number of cycles, since each cycle contributes at most one eigenvector up to scalar. No scalar multiple can have a fixed space as large as that of $y$. The permutation representation is faithful modulo scalars, as the only scalar permutation matrix is the identity. This proves the two-coefficient assertion for both linear groups.
+
+For the general assertion there is no need to distinguish just two cycle types. For each of finitely many disjoint sets of words, use copies of the coset actions belonging to its members to give a common positive fixed point count, choosing distinct multiples for different sets. One set may be left with count zero before the regular action and fixed points are added. The cycle counts are then pairwise distinct by the same averaging argument. Comparing the element with fewer cycles to the one with more cycles proves separation even modulo scalars.
+
+If $m$ is a power of two, set aside the odd coefficient. Expand the negatives of the other coefficients in base $-2$. All their digits at position zero vanish. Choose $r$ odd, larger than all used positions and the number of coefficients. Since $\binom rj\ge r$ for $1\le j<r$, assign a different word to each occurrence of a nonzero digit. The unassigned words have total equal to the odd coefficient. One may omit zero entries and then supply their labels by taking $2j$ disjoint $m$-cycles for distinct positive $j$ in sufficiently large degree. The cycle count is $N-2j(m-1)$, so finitely many forbidden $j$ suffice to avoid every existing cycle count. This also gives separation modulo scalars.
+
+If $m$ has two distinct prime factors, use Theorem~\ref{th:mixed} at $n=pq$. For an odd prime power use Theorem~\ref{th:layers} below at $n=p^2$ with one label carrying the residual coefficient and all labels having the same $p$th power. In either case one obtains the list directly, with all labels conjugate after any power not coprime to $n$. Adjoin $z$ as before and apply the coset argument to the individual labels in place of words. A list of length one is realized by a group element.
+\end{proof}
+
+\subsection{The class of the natural matrix}
+
+For $G=\GL_N(k)$ over a finite field let $\pi:V(\Z G)\to G$ be induced by the natural matrix representation. Hertweck \cite[Problem~9]{OWR} asked whether $\eps_{\pi(u)}(u)$ must be nonzero for a torsion unit. Ferudun \cite[Theorem~3.1 and Table~1]{Fer} gives counterexamples in defining characteristic and distinguishes the restrictions to unit order prime to the characteristic and to $N<\operatorname{char} k$.
+
+Both restrictions fail simultaneously. Already in $\GL_7(\F_{373})$ the unit of Theorem~\ref{th:rows} has order four. The traces of $a,c$ in the natural representation are $1,-3$. The trace of $\pi(u)$ is $2\cdot1-(-3)=5$, which distinguishes it from both supported classes. Thus $\eps_{\pi(u)}(u)=0$.
+
+In fact, for every composite $m$ and all sufficiently large $N$ one gets this vanishing over \emph{every} finite field, including those of characteristic dividing $m$. Use the two-label construction with $b=r=1$, giving the extra coset action to the label $x$ of coefficient two. Thus $x$ has more cycles than the negative label $y$. Write $f$ for cycle count and let $U$ denote the integral matrix of the unit in this permutation representation. Averaging the traces of the $m$ powers over $\Q$ gives
+\[
+ \dim_\Q\ker(U-I)=2f(x)-f(y)>f(x)>f(y).
+\]
+On reduction modulo any prime the rank of the integral matrix $U-I$ can only decrease, by the minor criterion. The fixed dimension of $\pi(u)$ therefore exceeds that of either supported class. This proves $\eps_{\pi(u)}(u)=0$. Moreover $\pi(u)$ still has order $m$. On the regular summand of the action of $P$, the reduction of $w$ acts by multiplication in $kP$ and projects to $z$ in $k\langle z\rangle$. In particular the characteristic may be chosen greater than $N$.
+
+\section{How the rows of successive powers can differ}\label{sec:pap}
+
+For a row on the classes of $G$, let $P_p$ denote the linear map sending $[x]$ to $[x^p]$. We first give the divisibility constraint behind Theorem~\ref{th:layers}. For every $w\in\Z G$ and $s\ge1$,
+\begin{equation}\label{eq:necklace}
+ \row(w^{p^s})-P_p\row(w^{p^{s-1}})\equiv0\pmod {p^s}.
+\end{equation}
+Indeed, group the words in the coefficient expansion by cyclic rotation. A word of least period $p^i$ comes from repeating a primitive word of that length. Let $x$ be the ordered product of its letters and $c$ the product of their coefficients in $w$, taken over one period. The orbit contributes
+\[
+          p^i c^{p^{s-i}}[x^{p^{s-i}}].
+\]
+Rotation conjugates the product. If $i=s$ the contribution already vanishes modulo $p^s$. Otherwise the same primitive orbit contributes to the second term, with the same class and with coefficient $p^i c^{p^{s-i-1}}$. The difference is divisible by $p^s$, since $c^{p^j}\equiv c^{p^{j-1}}\bmod p^j$ for $j\ge1$, by Fermat's congruence followed by the binomial theorem.
+
+\subsection{A correction supported at one power}
+
+Fix an odd prime $p$, $d\ge2$, and put $n=p^d$, $T=\langle t\rangle$ of order $n$. We use the full scalar construction of Section~\ref{sec:sol}, replacing $\Phi_{p^2}$ by $\Phi_n$ and allowing any number of copies of the index module. Thus
+\[
+ L=\big((\Z/(p-1)\Z)[X]/(\Phi_n)\big)^\rho,\qquad M=|L|.
+\]
+The operator $A^{n/p}-1$ is invertible since $\Phi_n(X)$ is $p$ modulo $X^{n/p}-1$. All nonzero indices and dual indices have full orbits. Keep $V,K,C,G,a,h,H$ as in Section~\ref{sec:sol}, so $a$ now has order $n$. The same proof gives height three. For $0\le s\le d-2$ put
+\[
+ T_s=\langle t^{p^s}\rangle,\qquad n_s=p^{d-s},\qquad
+ a_s=a^{p^s},\qquad c_s=a_s h.
+\]
+We have $c_s^p=a_s^p$ and $c_s$ is not conjugate to $a_s$, by the unchanged zero-coordinate argument for $1-a_s$.
+
+Here is the local operation that makes different $s$ independent. Write $M_R(x;T_s)$ for the graph lattice with $t^{p^s}$ acting by right multiplication by $x^{-1}$ and put
+\[
+ \Delta_s=\operatorname{Ind}_{G\times T_s}^{G\times T}
+                 \big(\chi_{a_s;T_s}-\chi_{c_s;T_s}\big).
+\]
+The character vanishes at $(g,t^j)$ unless $p^s\mid j$. At $j=p^s l$ its value is $p^s$ times the original difference at exponent $l$, hence zero if $p\mid l$. In particular it vanishes on $G$. We seek the character
+\begin{equation}\label{eq:layers}
+              \Theta=\chi_a+\sum_{s=0}^{d-2} b_s\Delta_s .
+\end{equation}
+
+At $p$ we need an actual lattice for each signed correction, with the prescribed traces off $G$ and removable excess on $G$. For either sign $\sigma=\pm1$ start with the short pair in \eqref{eq:short}, interchanging its members for the minus sign, and regard it as a $T_s$-pair through the quotient of order $p^2$. Denote the first member by $P$ and the second by $Q$. Add to both the same integral lattice so that the rational character of $P$ becomes $l_s$ copies of the regular character of $T_s$. This is possible because the rational simple modules are the cyclotomic fields for divisors of $n_s$, each occurring once in the regular module. In order $1,p,p^2$ the two multiplicity lists before interchange are $(p-2,p-2,p-2)$ and $(2p-3,p-3,p-2)$ by Section~\ref{sec:cyclic}. Higher multiplicities vanish. We can take $l_s=2p-3$ and fill the deficits with the corresponding cyclotomic integer lattices. In the resulting pair of rank $D_s=l_s n_s$,
+\[
+ P\equiv Q\bmod p,\qquad
+ \tr P^l=0,\qquad \tr Q^l=\sigma p\,\mathbf1_{p\nmid l}
+                          \quad(n_s\nmid l).
+\]
+The difference formula holds even at multiples of $p^2$ because the original matrices have equal rank.
+
+Use the same faithful $\theta$ and idempotent $e$ for every $s$. Formula \eqref{eq:affine} now defines a $T_s$-action on $(RHe)^{D_s}$. The calculation in Section~\ref{sec:affine} applies at every exponent off the identity of $T_s$. Twist induction to $G$ by $a_s$ as in Section~\ref{sec:induce} and then induce from $G\times T_s$ to $G\times T$. The resulting lattice has character $\sigma\Delta_s$ off $G$, and restricts to $(RGe)^{p^sD_s}$ on $G$. Indeed on the cosets of $T_s$ a power outside $T_s$ has no fixed cosets, and a power inside gives $p^s$ identical traces.
+
+Take $M_R(a)$ and $|b_s|$ such corrections of sign $\operatorname{sgn}(b_s)$ for each nonzero $b_s$. The total excess multiplicity
+\[
+                   D=\sum_s |b_s|p^sD_s
+\]
+is divisible by $n$. Choose $\rho$ large enough that $M>1+D+n\sum_s|b_s|$. If all $b_s$ vanish use the group element $a$ itself.
+
+\subsection{The two local tests}
+
+Proposition~\ref{prop:remove} applies unchanged with $p^d$ in place of $p^2$. Its proof uses $kT=k[y]/(y^n)$, full blocks of length $n$ and $n\mid D$. On a simple module $S$ in characteristic $p$ the group $V$ acts trivially. If $eS=0$ the test is automatic. Otherwise the translation group $X$ of Section~\ref{sec:sol} has $\dim S^X=(\dim S)/M$.
+
+On restriction to $T_s$ each induced correction consists of $p^s$ copies of the twisted module. On the corresponding Hom spaces $t^{p^s}$ acts by postcomposition with $a_s$ and precomposition with the inverse cyclic action. Thus all nontrivial $X$-weights have orbits of length $n_s$, and the fixed-weight space on each copy has dimension $D_s(\dim S)/M$. The Hom space is induced from the Hom space on one copy, because $t$ cycles the copies and its return map is the $T_s$-action. Induction sends a block of length $i$ to one of length $p^s i$, since $t^{p^s}-1=(t-1)^{p^s}$. Hence the total short dimension, including the graph of $a$, is at most $(1+D)(\dim S)/M$. This gives the required splitting.
+
+For the other primes and for rational realization use the signed graph modules in \eqref{eq:layers} themselves. Induced graph modules have stabilizers of order $n_s$, so are projective away from $p$. At a simple $S$ and an $n$th root $\eta$, evaluation and induction adjunction give the signed multiplicity
+\[
+ b_\eta(a,S)+\sum_s b_s
+   \big(b_{\eta^{p^s}}(a_s,S)-b_{\eta^{p^s}}(c_s,S)\big).
+\]
+Write $f=\dim S$. When $V$ acts nontrivially, weights fixed by $a^{n/p}$ account for at most $f/M$ dimensions, by the isotropic stabilizer count of Section~\ref{sec:solweights}. On all other weights $a$ acts in full cycles, and $a_s,c_s$ act in cycles of length $n_s$ with the same multiplicities. Thus the displayed number is at least
+\[
+         \frac{f(1-1/M)}n-\sum_s |b_s|\,\frac fM>0 .
+\]
+When $V$ acts trivially, all differences vanish. The argument with translations and modulations again gives strictness at $1$ for nonlinear complex simples. The signed restriction is regular on $G$ since each induced difference restricts to zero. Consequently cancellation as in Section~\ref{sec:framework} gives the remaining local models and the rational action.
+
+Proposition~\ref{prop:integral} now gives a unit. The first equality in \eqref{eq:recovery} and the trace of each induced difference give the claimed rows, since at $j=p^s$ only $\Delta_s$ can contribute a correction. At $j=n/p$ the row is $[a^{n/p}]$, so the order is exactly $n$. The same computation at any $j=p^s l$ with $p\nmid l$ and $s<d$ raises the labels in the row at $p^s$ to the $l$th power. In particular each supported class has the order of the corresponding power of the unit.
+For several corrections at each power replace $V$ by the direct sum of $k$ copies, with $K$ and $a$ acting diagonally. Let $h_i$ be $v_0$ in copy $i$. The proof of the height is unchanged since the diagonal action is faithful. For a conjugacy between the displayed labels the linear part of the conjugator centralizes $a_s$. On $K/C$ the map induced by $a_s-1$ is invertible, since $a^{n/p}$ is a power of $a_s$ and has no nonzero fixed point there. Hence this linear part belongs to $C\langle a\rangle$. It preserves the zero coordinate in each copy up to a nonzero scalar, while $(1-a_s)V$ vanishes in all these coordinates. This separates the classes.
+
+Use the preceding construction for every pair $(s,i)$ with $H_i=\langle h_i\rangle\rtimes C$. All use the same $e\in RC$. Replace $|b_s|$ in the two bounds by $\sum_i |b_{s,i}|$. The bound on exceptional weights still holds, since a nonzero functional on the direct sum has trivial scalar stabilizer. In characteristic $p$ the entire direct sum acts trivially on simples, so the same calculation of $X$-fixed dimensions applies to each correction. Thus one choice of $\rho$ suffices for all of them. This proves Theorem~\ref{th:layers}.
 
 \section{Scope of the finite checks}\label{sec:checks}
 
-The companion program \texttt{verify.py} uses integer and rational arithmetic. The weight tables in Sections~\ref{sec:sl} and~\ref{sec:nine} are finite parts of their proofs. The other computations test particular instances of the algebraic arguments.
+The companion program \texttt{verify.py} uses integer and rational arithmetic. The counts in Section~\ref{sec:nine} are a finite part of the proof for the ten-dimensional example. Section~\ref{sec:sl} gives a separate proof of the inequalities in the order-four table. Neither table is needed for the Main Theorem. The other computations test particular instances of the algebraic arguments.
 
 \paragraph{Order nine.}
 For $\SL_{10}(\F_{1009})$ the program checks the diagonal elements, $S_3$, the root graph and its numerical bound. It evaluates the $218\,790$ signed counts by \eqref{eq:rec} and checks them by polynomial multiplication. It constructs the rank-nine pair, the rank-$27$ action and all $48$ mixed traces away from the identity of $T$.
@@ -886,7 +1203,7 @@ For $p=3,5,7,11$ it checks the long pair by summands, including all powers and t
 \paragraph{Solvable groups.}
 The short pair, powers, traces, signed affine fixed-point counts for both scalar groups and the exact idempotence of \eqref{eq:binary} are checked for $p=3,5,7$. Only at $3$ does this test build the full affine correction. It checks the $64$ indices and their dual, all $8192$ elements of $K$ against generators, the faithful action, $[K,K]=C$, $[a,K]C=K$, the separating coordinate and a sample orbit of $128$ weights. On the natural $64$-dimensional representation of $G/V$ in characteristic three it computes the Jordan ranks on $F_S(B_1)$. Since $h$ acts trivially, maps from $W$ identify the translated basis vectors. Contracting the columns of \eqref{eq:affine} gives $P$ before reduction, so precomposition by the inverse acts by the inverse transpose. The $640$ dimensions give $70$ blocks of length nine, one of length seven and three of length one. Removing $64$ full blocks leaves dimension $64$.
 
-The uniform estimates, simultaneous lifting, integral descent and prime-order theorem are proved mathematically. The program does not enumerate all weight orbits in the solvable groups, construct projective covers or compute the global generators or unit coefficients.
+The uniform estimates, simultaneous lifting, integral descent and prime-order theorem are proved mathematically. The new parameters in Section~\ref{sec:smaller} and the constructions of Theorems~\ref{th:even}--\ref{th:layers} require no additional numerical checks. The program does not enumerate all weight orbits in the solvable groups, construct projective covers or compute the global generators or unit coefficients.
 
 \clearpage
 \appendix
@@ -933,7 +1250,7 @@ We need the following product construction. Remove the left $R$, leaving a compl
 
 Let $X$ be indecomposable over $H$, nonprojective on a central order-$p$ subgroup $Q\le H$. An endomorphism stably invertible on $Q$ is invertible on $H$. Its factorial powers stabilize modulo each $p^b$ by eventual periodicity, giving an idempotent limit by completeness. Indecomposability makes the limit zero or one. Zero would make some power divisible by $p$ as an equivariant map, hence stably zero on $Q$, a contradiction. A limit of one implies invertibility modulo $p$, hence over $R$.
 
-Let $Q\le K\le H$ and let $a$ be a comparison class on $X|_K$ obtained from a sequence over $K$. Suppose first that $a|_Q$ is stably invertible. Tensor the truncated complex over the left cosets $H/K$, with representatives starting at $1$. If $hr=r'k$, let $h$ transport the factor at $r$ to the factor at $r'$ by the action of $k$. A permutation of homogeneous factors contributes $(-1)^{ij}$ for each interchange of degrees $i,j$. The coset multiplication rule gives a group action by chain maps. Over $R$ only the tensor of the top lines survives in homology. This line is trivial by evenness, so reinserting it gives a comparison sequence over $H$.
+Let $Q\le K\le H$ and let $a$ be a comparison class on $X|_K$ obtained from a sequence over $K$. Suppose first that $a|_Q$ is stably invertible. Use the truncated complex of the sequence over $K$, before tensoring with $X$. Tensor its copies over the left cosets $H/K$, with representatives starting at $1$. If $hr=r'k$, let $h$ transport the factor at $r$ to the factor at $r'$ by the action of $k$. A permutation of homogeneous factors contributes $(-1)^{ij}$ for each interchange of degrees $i,j$. The coset multiplication rule gives a group action by chain maps. Over $R$ only the tensor of the top lines survives in homology. This line is trivial by evenness, so reinserting it gives a sequence over $H$. Only now do we tensor with $X$ for the comparison.
 
 On $Q$ all cosets are fixed and $qr=rq$, so the restricted comparison is $(a|_Q)^{[H:K]}$. The factorial-power argument makes the comparison over $H$ an automorphism. On $K$ the identity coset separates as an invariant factor and the other cosets give a $K$-complex with trivial top line. The restriction is therefore $ab=ba$ for the class $b$ of the remaining factors, using $b=1$ for an empty product. Since this product is a unit, $a$ has both left and right inverses. No indecomposability on $K$ is required.
 
@@ -959,7 +1276,7 @@ Let $M=RG$ have the double action of Appendix~\ref{app:support}. For $g$ of orde
  A:L\to M^G,\quad z\mapsto\sum_{aC\in G/C}a\,i(z),\qquad
  B:M^G\to L,\quad y\mapsto\pi(y)
 \]
-satisfy $BA=1$ stably. Indeed group the sum by $C$-double cosets. The identity coset contributes $1$. For $a\notin C$ put $D=C\cap aCa^{-1}$. The map $\pi a i$ from the conjugated $N$ to $N$ is $D\times T$-linear and factors through a projective there by Appendix~\ref{app:separate} since $aQa^{-1}\ne Q$. Indeed equality would force $aga^{-1}=g$ by comparing the $T$-coordinates of the generators. On $D$-invariants the intervening module is $RT$-projective because $(R[D\times T])^D=(\sum_{d\in D}d)RT$. Restricting to the original $C$-fixed input and then summing over $C/D$ gives exactly this double coset's contribution. This proves the stable identity. Here restriction of a projective to a subgroup stays projective by a coset basis, and taking invariants preserves split sums.
+satisfy $BA=1$ stably. Indeed group the sum by $C$-double cosets. The identity coset contributes $1$. For $a\notin C$ put $D=C\cap aCa^{-1}$. The map $\pi a i:{}^aN\to N$ from the conjugated summand is $D\times T$-linear and factors through a projective there by Appendix~\ref{app:separate} since $aQa^{-1}\ne Q$. Indeed equality would force $aga^{-1}=g$ by comparing the $T$-coordinates of the generators. On $D$-invariants the intervening module is $RT$-projective because $(R[D\times T])^D=(\sum_{d\in D}d)RT$. The double coset contributes $z\mapsto\sum_{cD\in C/D}c\,\pi a i(z)$ on $L$. This is the relative trace from $D$ to $C$ after restriction of the input to $C$-invariants. This proves the stable identity. Here restriction of a projective to a subgroup stays projective by a coset basis, and taking invariants preserves split sums.
 
 The lattice $M^G=R\sum_{g'\in G}g'$ is a trivial line by normalization. Its stable endomorphism ring is $R/pR$, since maps via a free module give multiples of $p$ and the norm followed by augmentation gives $p$. Thus the idempotent $[AB]$ is zero or one. In the former case $[1_L]=[B][AB][A]=0$, so $L$ is projective. In the latter case $AB$ is an actual unit on the line, and $B(AB)^{-1}$ splits $A$. On $\ker A$, $1_L-BA$ restricts to the identity, which therefore factors through a projective after projection to that kernel. Thus $L$ is a trivial line plus a projective. In either case $\operatorname{tr}(t^{-1}|L)\in\{0,1\}$.
 
@@ -970,7 +1287,17 @@ Average the traces on $N$ over $C$ in characteristic zero. For $s\in C$, if $\la
 \]
 This proves every partial augmentation is zero or one. Exactly one class $a^G$ has value one.
 
-The same holds for every nonidentity power of $u$. For a prime $r$ and $w\in\mathbb ZG$, cyclically rotate the $r$ factors in the coefficient expansion of $w^r$. Products stay in the same conjugacy class and coefficient products are unchanged. Only constant tuples survive modulo $r$, so $\varepsilon_K(w^r)\equiv\sum_{S^r=K}\varepsilon_S(w)\pmod r$ for classes $S,K$. Here each constant tuple contributes its coefficient to the $r$th power, congruent to that coefficient modulo $r$. Every intermediate power obtained by factoring $1\le j<p$ into primes still has order $p$. Congruent zero-one rows are equal even modulo two, so the congruence singles out $(a^j)^G$ for $u^j$. The rational double actions for $u$ and $a$ have equal trace at every element and are isomorphic. The intertwiner is right multiplication by a unit of $\mathbb QG$, as required.
+The same holds for every nonidentity power of $u$. For a prime $r$ and $w\in\mathbb ZG$, the case $s=1$ of \eqref{eq:necklace} gives $\varepsilon_K(w^r)\equiv\sum_{S^r=K}\varepsilon_S(w)\pmod r$ for classes $S,K$. Every intermediate power obtained by factoring $1\le j<p$ into primes still has order $p$. Congruent zero-one rows are equal even modulo two, so the congruence singles out $(a^j)^G$ for $u^j$. The rational double actions for $u$ and $a$ have equal trace at every element and are isomorphic. The intertwiner is right multiplication by a unit of $\mathbb QG$, as required.
+
+\subsection{The last step to prime order}
+
+For completeness we give the extension of the argument used in \cite[Proposition~3]{Prime}. Let $|u|=n$, let $p\mid n$ and put $m=n/p$. The support argument in Appendix~\ref{app:support} works with any order in place of $p$, so only classes of order dividing $n$ can occur. Take $T$ of order $n$ and use its entire periodic sequence in Appendix~\ref{app:compare}, with norm $\sum_{i=0}^{n-1}t^i$. The kernel of projection is still the first group factor on $C\times T$. For $g$ of order $p$ take $Q=\langle(g,t^m)\rangle$. Nothing in the separation or double-coset argument changes. The stable endomorphism ring of the trivial $T$-line is now $R/nR$, still local. Thus $L$ is again projective or the sum of a trivial line and a projective. The projective has zero trace at both $t^{-1}$ and $t^{-m}$, by restriction to the Sylow $p$-subgroup and Appendix~\ref{app:support}.
+
+Average over $C=C_G(g)$ at these two powers. At $t^{-m}$ only $s=g^{-1}$ contributes. At $t^{-1}$ a term with $|s|\mid n$ is selected exactly when $s^m=g^{-1}$. In each contributing class the roots form one $C$-orbit since conjugating two such roots fixes their common power. Its size $|C|/|C_G(s)|$ cancels the centralizer factor in the trace after dividing by $|C|$. Equality of the two traces therefore gives
+\[
+            \sum_{D:\ D^m=g^G}\eps_D(u)=\eps_g(u^m),
+\]
+where $\eps_D$ denotes the entry at the class $D$. The identity class follows by subtracting from augmentation one. This explains why the last row in Theorem~\ref{th:layers} has no free coefficient.
 
 \section{A finite specification of the special linear examples}\label{app:finite}
 
@@ -1018,7 +1345,7 @@ The first entry is invertible since the left hand side is. Therefore $\operatorn
 
 \subsection{Explicit approximation}
 
-Choose $D$ the least positive common denominator in the group basis of $v,v^2,\ldots,v^{n-1}$. Let $\Pi$ be the primes dividing $nD$. Concatenate the lists \eqref{eq:p13} for the primes in $\Pi$. For each list position $i$, let $P_i$ be the projection $z\mapsto EzF_0$ or $z\mapsto F_0zE$ according to its type. The desired argument $z_{i,\ell}$ is the given corner element at its prime and zero at all the others. Write $h_0$ for the total number of positions. Seek
+Choose $D$ the least positive common denominator in the group basis of $v,v^2,\ldots,v^{n-1}$. Let $\Pi$ be the primes dividing $nD$. Concatenate the lists \eqref{eq:p13} for the primes in $\Pi$. For each list position $i$, let $P_i$ be the projection $z\mapsto EzF_0$ or $z\mapsto F_0zE$ according to its type. The desired argument $z_{i,\ell}$ is the given corner element at its prime and zero at all the others. Write $h_0$ for the total number of positions. The local target is $x'_\ell=\prod_i(1+z_{i,\ell})$. It may differ from $x_\ell$ by the discarded right factor commuting with $v$, so $x'_\ell v(x'_\ell)^{-1}=x_\ell v x_\ell^{-1}$. Seek
 \begin{equation}\label{eq:p15}
  x=\prod_{i=1}^{h_0}(1+P_i(b_i))
 \end{equation}
@@ -1061,9 +1388,11 @@ In each rational rank test take the first successful choice on the following fin
 For Proposition~\ref{prop:nine} one may alternatively order all rational coefficient tuples by the maximum of absolute numerators and positive denominators in lowest terms, breaking ties lexicographically. Choose the first full-rank intertwiner from $M_\Q(c)$ to $M_\Q(a)\oplus M_\Q(b)$ in free coordinates, then the first $G$-isomorphism from $\Q G$ to the quotient. For the resulting $v$ take the first invertible $x\in\Q G$ with $xvx^{-1}\in\Z G$ and return $(xvx^{-1})^8$. Proposition~\ref{prop:integral} ensures termination. For the solvable examples one can enumerate integral tuples by increasing maximum absolute coefficient on any fixed ordered group basis, breaking ties lexicographically, until $u^n=1$ and the rows in \eqref{eq:recovery} hold for $0\le j<n$. Existence proves termination there as well.
 
 \section*{Formalization}
-The companion archive \texttt{PrimePower-lean4-e2e-v112.tar.gz} contains Lean~4 proofs of all twelve numbered results in 220 modules with 1,401 named theorems. For every prime $p$, Theorem~\ref{th:main} gives the equivalence with $d=1$ and special linear counterexamples for every $d\ge2$. The proof includes the prime-order argument from \cite{Prime}. Theorem~\ref{th:rows} gives both the order-four example in $\SL_7(\F_{373})$ and the odd-prime construction in dimension $64p^5$, with the rows for all integer powers and rational conjugacy of $u^p$ to $a^p$. Proposition~\ref{prop:nine} gives the separate order-nine example in $\SL_{10}(\F_{1009})$.
+The Lean~4 archive identified in the accompanying notes covers a subset of the results. It proves Theorems~\ref{th:main}--\ref{th:sol}, Lemmas~\ref{lem:tops}, 5.1, \ref{lem:root} and~\ref{lem:elementary}, and Propositions~\ref{prop:remove}, \ref{prop:two}, \ref{prop:nine}, \ref{prop:weights} and~\ref{prop:integral}. These are twelve of the sixteen numbered statements. For every prime $p$, Theorem~\ref{th:main} gives the equivalence with $d=1$ and special linear counterexamples for every $d\ge2$. The proof includes the prime-order argument from \cite{Prime}. Theorem~\ref{th:rows} gives both the order-four example in $\SL_7(\F_{373})$ and the odd-prime construction in dimension $64p^5$, with the rows for all integer powers and rational conjugacy of $u^p$ to $a^p$. Proposition~\ref{prop:nine} gives the separate order-nine example in $\SL_{10}(\F_{1009})$.
 
-For both solvable families in Theorem~\ref{th:sol}, the Lean proof uses an index field of characteristic two and a matching pair of rank $p^3$ in place of the choices in Sections~\ref{sec:sol} and~\ref{sec:binary}. It proves the same existence statements for odd $p$, including height three and, in the second family, prime divisors exactly $2,p$ and an entry $-b$ at order $p^d$. The finite checks in \texttt{verify.py} described in Section~\ref{sec:checks} use the parameters of the paper and are independent of the Lean proofs. Order four for solvable groups and the classification for general composite orders remain open.
+For both odd-prime solvable families in Theorem~\ref{th:sol}, the Lean proof uses an index field of characteristic two and a matching pair of rank $p^3$ in place of the choices in Sections~\ref{sec:sol} and~\ref{sec:binary}. It proves the same existence statements for odd $p$, including height three and, in the second family, prime divisors exactly $2,p$ and an entry $-b$ at order $p^d$. The finite checks in \texttt{verify.py} described in Section~\ref{sec:checks} use the parameters of the paper and are independent of the Lean proofs.
+
+The Main Theorem in its full range, Theorems~\ref{th:even}--\ref{th:layers}, the parameter choices of Section~\ref{sec:smaller} and the application to Hertweck's question lie outside these twelve formal statements. Appendix~\ref{app:finite} gives additional construction details outside the formal statements.
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
@@ -1085,11 +1414,22 @@ F. Eisele and L. Margolis,
 \href{https://doi.org/10.1016/j.aim.2018.10.004}{A counterexample to the first Zassenhaus conjecture},
 \emph{Adv. Math.} \textbf{339} (2018), 599--641.
 
+\bibitem{EMprime}
+F. Eisele and L. Margolis,
+\href{https://doi.org/10.1007/s13163-024-00513-5}{Units in blocks of defect 1 and the Zassenhaus conjecture},
+\emph{Rev. Mat. Complut.} \textbf{38} (2025), no.~3, 627--664.
+
 \bibitem{EMK}
 F. Eisele and L. Margolis,
 \href{https://doi.org/10.1112/blms.70164}{Units in group rings and blocks of Klein four or dihedral defect},
 \emph{Bull. Lond. Math. Soc.} \textbf{57} (2025), no.~11, 3470--3489.
 \href{https://arxiv.org/abs/2412.09525}{arXiv:2412.09525}.
+
+\bibitem{Fer}
+A. Ferudun,
+\emph{Partial Augmentations in Integral Group Rings of $\GL_n(k)$: Hertweck's Question Fails as Printed for $n\ge\operatorname{char} k$; the Restricted Questions Remain Open},
+preprint (2026).
+\href{https://doi.org/10.5281/zenodo.23720555}{doi:10.5281/zenodo.23720555}.
 
 \bibitem{HR}
 A. Heller and I. Reiner,
@@ -1104,6 +1444,11 @@ Hanxuan Li, \emph{Kimmerle's Prime Graph Conjecture}, preprint (2026).\newline
 R. L\"otscher, M. MacDonald, A. Meyer and Z. Reichstein,
 \href{https://www.math.uni-bielefeld.de/LAG/man/363.pdf}{Essential $p$-dimension of algebraic tori},
 Bielefeld preprint 363 (2009), \S12, list (L), pp.~25--26.
+
+\bibitem{OWR}
+E. Jespers, Z. Marciniak, G. Nebe and W. Kimmerle (organizers),
+\href{https://doi.org/10.4171/OWR/2007/55}{Mini-Workshop: Arithmetik von Gruppenringen},
+\emph{Oberwolfach Rep.} \textbf{4} (2007), no.~4, 3209--3240.
 
 \bibitem{Survey}
 L. Margolis and \'A. del R\'io,
@@ -1124,6 +1469,10 @@ preprint (2026).
 \bibitem{Spectrum}
 Q. Peng and P. Wu, \emph{Counterexamples to the Spectrum Problem for Integral Group Rings (Order 231, Two-Prime Order 225, Rank-8 Order 165, and Fixed-Field Families)}, preprint (2026).
 \href{https://doi.org/10.5281/zenodo.25757815}{doi:10.5281/zenodo.25757815}.
+
+\bibitem{Weiss}
+A. Weiss, \href{https://doi.org/10.1515/crll.1991.415.175}{Torsion units in integral group rings},
+\emph{J. Reine Angew. Math.} \textbf{415} (1991), 175--187.
 
 \end{thebibliography}
 \end{document}
