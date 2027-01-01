@@ -1,50 +1,44 @@
 {
-  "title": "Rational Conjugacy in Integral Group Rings at Each Finite Order",
-  "upload_type": "publication",
-  "publication_type": "preprint",
-  "publication_date": "2026-12-29",
-  "version": "2.0.2",
+  "title": "The First Zassenhaus Conjecture by Order of the Unit",
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485",
-      "affiliations": []
+      "orcid": "0009-0009-2486-2485"
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669",
-      "affiliations": []
+      "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For each integer m greater than one, every normalized unit of exact order m in the integral group ring of every finite group is rationally conjugate to a group element if and only if m is prime. For composite m the least Fitting height of a solvable counterexample is three for prime powers and two otherwise. At order four a group of order 2²⁰·3⁵ suffices. At every composite order any prescribed negative partial augmentation occurs in all sufficiently large alternating groups and in all finite simple classical groups of sufficiently large rank, uniformly in the field. The power map on classes always gives the row at exponent j exactly when gcd(m,j) is one or the remaining order m/gcd(m,j) is one or a prime. A single unit with just one supported class can violate the identity at every other power. At odd prime-power order pᵈ we realize arbitrary multiples of pˢ as discrepancies between successive rows, independently for 1 ≤ s ≤ d−2. The accompanying Lean 4 proofs cover the Main Theorem and every numbered result.",
+  "version": "2.0.3",
+  "publication_date": "2026-12-29",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "description": "First released on 2026-12-29 under the title \"A Prime-Power Counterexample of Order 9 to the First Zassenhaus Conjecture\" (v1 DOI: 10.5281/zenodo.25752313); For $m>1$, every normalized unit of order $m$ in the integral group ring of every finite group is rationally conjugate to a group element if and only if $m$ is prime. Among solvable counterexamples the minimum Fitting height is three for composite prime powers and two for other composite orders. For each prime $p$ we construct a unit of order $p^2$ with partial augmentations $2$ and $-1$ on distinct classes represented by elements with the same $p$th power. We match traces at nonidentity powers on a larger lattice and count full Jordan blocks to split off the excess at $p$. For $j\\in\\mathbb{Z}$ put $k=\\gcd(m,j)$. The $j$th power map on classes carries the partial augmentations of every normalized unit $u$ of order $m$ to those of $u^j$ precisely when $k=1$ or $m/k$ is one or a prime. In every sufficiently large alternating group and every finite simple classical group of sufficiently large rank, one unit of order $m$ has a single nonzero partial augmentation but a negative entry at every excluded power. At order eight its square can have entries $5,-4$. For composite $m$ and integers $b\\ge1$, both families admit units of order $m$ with partial augmentation $-b$ beyond degree or rank thresholds depending only on $m$ and $b$, independently of the field. A companion Lean 4 archive formalizes the main theorem and all seventeen numbered results.",
+  "keywords": [
+    "integral group rings",
+    "Zassenhaus conjecture",
+    "torsion units",
+    "partial augmentations",
+    "rational conjugacy"
+  ],
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.25752312",
-      "scheme": "doi",
       "relation": "isVersionOf",
-      "resource_type": "publication-preprint"
+      "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.25779043",
-      "scheme": "doi",
+      "identifier": "10.5281/zenodo.25817543",
       "relation": "isNewVersionOf",
-      "resource_type": "publication-preprint"
+      "scheme": "doi"
     },
     {
       "identifier": "https://github.com/zxcipo753/counterexample-prime-power-order-9-first-zassenhaus-conjecture",
-      "scheme": "url",
       "relation": "isSupplementedBy",
-      "resource_type": "software"
+      "scheme": "url"
     }
-  ],
-  "license": "cc-by-4.0",
-  "contributors": [
-    {
-      "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485",
-      "type": "ContactPerson",
-      "affiliations": []
-    }
-  ],
-  "access_right": "open"
+  ]
 }
